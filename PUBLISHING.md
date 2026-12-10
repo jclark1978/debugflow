@@ -12,7 +12,7 @@ Instructions for whoever drafts the next issue (usually the scheduled Claude run
 
 1. Find the newest issue number in `issues.json`. The new issue is that number + 1.
 2. Research (see below). Only use public sources and link every claim.
-3. Copy the previous issue folder to `<new number>/index.html` and replace the content. Keep the design, the light/dark switch, the SE note panel, the route map, the info tooltip and the footer disclaimer.
+3. Copy the previous issue folder to `<new number>/index.html` and replace the content. Keep the GoatCounter visitor-count script at the bottom of the page, the design, the light/dark switch, the SE note panel, the route map, the info tooltip and the footer disclaimer.
 4. Update the `<title>`, the meta description and og tags, the issue line (number and date), and the "Next issue" date in the last stop.
 5. Add the issue to `issues.json` (`number`, `date`, `title`, `spotlight`, `summary`).
 6. Run `python3 scripts/build.py`.
