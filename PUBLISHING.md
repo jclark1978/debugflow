@@ -1,0 +1,52 @@
+# Publishing The Debug Flow
+
+Instructions for whoever drafts the next issue (usually the scheduled Claude run). Jeff reviews and merges. Nothing is published until he merges the PR.
+
+## Schedule
+
+- An issue goes out every other Thursday. Send dates: Jan 7 2027, then every 14 days (Jan 21, Feb 4, Feb 18, ...).
+- The draft is due as a PR by the Monday before the send date, so Jeff has time to review.
+- Skip a cycle only if Jeff says so.
+
+## Steps
+
+1. Find the newest issue number in `issues.json`. The new issue is that number + 1.
+2. Research (see below). Only use public sources and link every claim.
+3. Copy the previous issue folder to `<new number>/index.html` and replace the content. Keep the design, the light/dark switch, the route map, the info tooltip and the footer disclaimer.
+4. Update the `<title>`, the meta description and og tags, the issue line (number and date), and the "Next issue" date in the last stop.
+5. Add the issue to `issues.json` (`number`, `date`, `title`, `spotlight`, `summary`).
+6. Run `python3 scripts/build.py`.
+7. On a branch named `issue-<number>`, commit and open a PR to `main`. In the PR body: the teaser email text (see below), a list of every source used, and anything Jeff must verify by hand (CLI tips, anything with mixed sources).
+
+## Sections (same six stops every issue)
+
+1. **Since last time.** Three items max from the last two weeks, each with a date and a plain-English "so what." Anything not GA is "plan for," never "deploy."
+2. **Patch notes, translated.** Only criticals and anything known exploited, in the order to patch. Include fixed versions, a quick check command if the advisory gives one, and the stopgap. FortiGuard PSIRT is the source of truth.
+3. **Spotlight.** One product: the problem it solves, six capability cards, a demo video card linking to video.fortinet.com, two to five links (videos, hands-on labs, data sheet), and an "honest take" box with real caveats. One soft offer at most.
+4. **CLI corner.** One Fortinet Community tip for gear customers already own, copyable, with the source linked. Flag it in the PR for Jeff to test on a current FortiOS build.
+5. **Trivia.** Two to four sourced facts.
+6. **Your turn.** Ask for replies and spotlight requests, and give the next issue date.
+
+## Where to research
+
+| Section | Sources |
+|---|---|
+| Since last time | Fortinet newsroom and investor releases, the Fortinet blog, FortiGuard Labs threat research |
+| Patch notes | FortiGuard PSIRT RSS (`https://filestore.fortinet.com/fortiguard/rss/ir.xml`) and each advisory page, CISA KEV |
+| Spotlight | Product page, data sheet, video.fortinet.com, docs.fortinet.com, Fortinet workshops at fortinetcloudcse.github.io, the latest "what's new" |
+| CLI corner | community.fortinet.com technical tips, the FortiOS CLI troubleshooting cheat sheet |
+| Trivia | fortinet.com About Us, company history, FortiGuard reports |
+
+Spotlight backlog, in rough order: FortiAIGate, FortiAnalyzer features people own but don't use, FortiSASE, FortiNDR, FortiDeceptor, FortiSwitch and FortiLink tricks, FortiSIEM. Skip one that was already covered.
+
+## Voice and rules
+
+- Jeff's voice: peer to peer, short paragraphs, a point of view, light humor. Plain English.
+- No em dashes anywhere. No "leverage," "robust," "seamlessly," "game-changing," "dive into," and no "not X, but Y" framing.
+- No salesy pitch. Not official: no Fortinet logo, no pricing, no roadmap or NDA material, nothing unconfirmed presented as fact. Don't mention AI writing.
+- Product names exactly: FortiGate, FortiManager, FortiAnalyzer, FortiOS, and so on.
+- Don't put Jeff's or John's names on the page unless Jeff asks.
+
+## Teaser email (goes in the PR body)
+
+Plain text, sent by Jeff from Outlook. Subject line plus three or four one-line teasers (patch alert, spotlight, CLI tip) and the link `https://debugflow.fortijeff.com/<number>/`. Under 120 words. No em dashes.

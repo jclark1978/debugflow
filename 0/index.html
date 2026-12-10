@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Debug Flow, issue 0</title>
+<meta name="description" content="Issue 0 of The Debug Flow: what's new at Fortinet, the December 9 PSIRT advisories in plain English, a FortiDLP spotlight, a CLI tip and trivia.">
+<meta property="og:title" content="The Debug Flow, issue 0">
+<meta property="og:description" content="What's new at Fortinet, what to patch, a FortiDLP spotlight, and a CLI trick for the gear you already own.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, friendly peer-to-peer note from an SE; engineer humor, not marketing
+   IDEA a packet's path through "diagnose debug flow": the issue is a route, each section a hop
+   PICTURE a large red flow line through six stations, one per section, each a link
+   COLOUR white ground, near-black ink, Fortinet red for the flow, light grey panels, teal and blue as quiet helpers
+   TYPE Inter Tight 800 display + Inter text, JetBrains Mono only inside code
+   LAYOUT title and sender across the top, route map full width beneath; sections as full-width bands below; phone stacks with a vertical route */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#111111,#ededed);--soft:light-dark(#464646,#b9b9b9);--mute:light-dark(#646464,#9a9a9a);--panel:light-dark(#f0f0f0,#1d1f21);--line:light-dark(#d6d6d6,#34373a);--red:#da291c;--redink:light-dark(#b81f13,#ff6a5c);--teal:light-dark(#0f8f96,#2cccd3);--blue:light-dark(#2563c4,#6aa5ee);--code:light-dark(#151617,#0b0c0d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#464646;--mute:#646464;--panel:#f0f0f0;--line:#d6d6d6;--redink:#b81f13;--teal:#0f8f96;--blue:#2563c4;--code:#151617}
+:root[data-mode=dark]{color-scheme:dark;--bg:#121314;--ink:#ededed;--soft:#b9b9b9;--mute:#9a9a9a;--panel:#1d1f21;--line:#34373a;--redink:#ff6a5c;--teal:#2cccd3;--blue:#6aa5ee;--code:#0b0c0d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;position:relative;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--redink);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:8px}
+.issue{font-weight:600;color:var(--redink)}
+.mode{position:absolute;top:16px;right:max(16px,2vw);z-index:5;width:76px;height:38px;border-radius:99px;border:1px solid var(--line);background:var(--panel);padding:0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding-inline:9px;color:var(--mute)}
+.mode:hover{border-color:var(--mute)}
+.mode svg{width:18px;height:18px;position:relative;z-index:1;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:color .2s}
+.mode .moon{fill:currentColor;stroke:none}
+.mode .sun{color:#d48a00}
+.knob{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+:root[data-mode=dark] .knob{transform:translateX(38px)}
+:root[data-mode=dark] .mode .sun{color:var(--mute)}
+:root[data-mode=dark] .mode .moon{color:#f2d06b}
+@media(prefers-reduced-motion:reduce){.knob,.mode svg{transition:none}}
+.letter{margin-top:22px;max-width:70ch}
+.letter p{font-size:17.5px;color:var(--soft);margin-bottom:12px}
+.letter .sig{font:800 22px "Inter Tight",sans-serif;color:var(--redink);margin:4px 0 0}
+.from{display:flex;gap:14px;flex-wrap:wrap}
+.who{display:flex;gap:10px;align-items:center;background:var(--panel);padding:10px 14px 10px 10px;border-radius:0 14px 14px 14px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 15px "Inter Tight",sans-serif;color:#fff;background:var(--red);flex:none}
+.av.b{background:#222}
+.who b{display:block;font-size:15px}
+.who span{font-size:13.5px;color:var(--mute)}
+.fig{position:relative;height:300px;margin-top:22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig a text{fill:var(--ink)}
+.fig a:hover circle.st{stroke-width:7}
+.fig a:focus-visible{outline:none}
+.fig a:focus-visible circle.st{stroke:var(--blue)}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.trow{position:relative;display:flex;align-items:flex-end;gap:8px}
+:root[data-mode=light] h1{color:#000}
+:root[data-mode=light] h1 .fl{color:#da291c}
+.arch{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.maptip{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.info{flex:none;margin-bottom:clamp(6px,1.15vw,13px);width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mute);background:transparent;color:var(--mute);font:italic 700 10px Georgia,"Times New Roman",serif;line-height:1;cursor:help;display:grid;place-items:center;padding:0}
+.info:hover,.info:focus-visible,.info[aria-expanded=true]{border-color:var(--red);color:var(--redink)}
+.tip{position:absolute;left:0;top:calc(100% + 10px);z-index:6;width:min(340px,calc(100vw - 32px));background:var(--ink);color:var(--bg);font-size:14px;line-height:1.5;padding:12px 14px;border-radius:0 12px 12px 12px;box-shadow:0 6px 20px rgba(0,0,0,.2);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.tip code{background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg)}
+.info:hover+.tip,.info:focus-visible+.tip,.info[aria-expanded=true]+.tip{opacity:1;visibility:visible;transform:none}
+code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.sec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px 56px}
+.sec>header p{color:var(--mute);font-size:15px}
+.hop{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--mute);margin-bottom:10px}
+.hop i{width:14px;height:14px;border-radius:50%;border:4px solid var(--red);background:var(--bg)}
+.news{display:grid;gap:14px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.when{font-weight:600;font-size:14px;color:var(--redink);white-space:nowrap;padding-top:2px;width:58px}
+.item p{margin-bottom:6px}
+.alert{background:var(--panel);border-radius:0 18px 18px 18px;padding:clamp(18px,3vw,28px);margin-bottom:20px;border-left:6px solid var(--red)}
+.alert h3{font-size:22px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--red);color:#fff;margin-right:6px;white-space:nowrap}
+.tag.q{background:transparent;color:var(--soft);border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13.5px;border-bottom:2px solid var(--line);padding:8px 10px}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.spot{background:var(--panel)}
+.spot .sec{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.card{background:var(--bg);border-radius:0 14px 14px 14px;padding:16px}
+.card h3{font-size:16.5px}
+.card p{font-size:15px;color:var(--soft);margin:0}
+.player{display:block;text-decoration:none;color:#fff;border-radius:0 22px 22px 22px;overflow:hidden;background:#111;position:relative;aspect-ratio:16/9}
+.player svg{position:absolute;inset:0;width:100%;height:100%}
+.player .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:15px}
+.player .cap b{display:block;font:600 18px "Inter Tight",sans-serif}
+.player:hover .pb{transform:scale(1.06)}
+.pb{transform-origin:center;transform-box:fill-box;transition:transform .2s}
+.links{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:2px}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
+.links a span{color:var(--mute);font-weight:400;font-size:14px;white-space:nowrap}
+.links a:hover{color:var(--redink)}
+.honest{border-top:2px solid var(--ink);padding-top:14px;margin-top:20px}
+.term{background:var(--code);color:#e8e8e8;border-radius:0 16px 16px 16px;padding:16px 18px;position:relative;margin:12px 0 16px}
+.term pre{margin:0;font:14.5px/1.7 "JetBrains Mono",ui-monospace,Consolas,monospace;overflow-x:auto;padding-right:70px}
+.term .p{color:#ff6a5c}
+.term .c{color:#8b9096}
+.copy{position:absolute;top:10px;right:10px;font:600 13px Inter,sans-serif;background:#2b2d30;color:#fff;border:0;border-radius:8px;padding:0 12px;min-height:34px;cursor:pointer}
+.copy:hover{background:#3a3d41}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.fact{border-top:4px solid var(--teal);padding-top:12px}
+.fact:nth-child(2){border-color:var(--red)}
+.fact:nth-child(3){border-color:var(--blue)}
+.fact:nth-child(4){border-color:var(--soft)}
+.fact .big{font:800 clamp(30px,4vw,40px)/1 "Inter Tight",sans-serif;margin-bottom:8px;white-space:nowrap}
+.fact p{font-size:15px;color:var(--soft)}
+.reply{background:var(--red);color:#fff}
+.reply a{color:#fff}
+.reply .sec>header p,.reply .hop{color:rgba(255,255,255,.85)}
+.reply .hop i{border-color:#fff;background:var(--red)}
+.reply p{font-size:18px}
+.next{display:inline-block;margin-top:6px;padding:8px 14px;border:2px solid #fff;border-radius:0 12px 12px 12px;font-weight:600}
+footer{font-size:14px;color:var(--mute)}
+footer p{max-width:90ch}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.sec,.spot .sec{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:600px){header.band{padding-top:66px}.cards{grid-template-columns:minmax(0,1fr)}.fig{height:430px}.item{grid-template-columns:minmax(0,1fr)}.when{width:auto}table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}}
+</style>
+</head>
+<body>
+<button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/></svg><span class="knob"></span></button>
+
+<header class="band wrap" style="padding-bottom:12px">
+  <div class="top">
+    <div>
+      <div class="issue" style="margin-bottom:10px">Issue 0 · December 10, 2026 · <a href="../" class="arch">All issues</a></div>
+      <div class="trow"><h1>The Debug <span class="fl">Flow</span></h1><button class="info" id="info" type="button" aria-label="Why the name?" aria-describedby="tip" aria-expanded="false">i</button><span class="tip" id="tip" role="tooltip"><b>Why the name?</b> <code>diagnose debug flow</code> is the command that answers "where did my packet go?" This newsletter tries to do the same for Fortinet news.</span></div>
+    </div>
+    </div>
+  <div class="letter">
+    <p>A few weeks ago I was walking a customer through the AI features already in FortiOS 8.0, plus a few that are on the way. I was talking like everyone already knew about this stuff, until he stopped me: "Dude, why didn't I know about any of this?"</p>
+    <p>Fair question. Working for the vendor, I see what's new every day, and it's easy to forget that sometimes you don't. Sometimes I just don't mention it. That's on me.</p>
+    <p>So this is my fix. Every couple of weeks I'm going to send out a little newsletter we're calling <i>The Debug Flow</i>. It'll cover what's new at Fortinet, what to patch, maybe a product that's worth a closer look, and hopefully a tip for getting more out of what you already own. No salesy stuff, well, okay, maybe a little 😉 Mostly it's here to keep you in the loop.</p>
+    <p>One heads-up: some of what I share will be new enough that I wouldn't run it in production yet. FortiOS 8.0 is a good example: great AI features, but it's still a feature build that changes often. I'd rather you know it's there and decide when it fits.</p>
+    <p>If something here is useful, tell John or me and we'll dig in with you. If something isn't worth your time, tell me that too. This is for you.</p>
+    <p class="sig">Jeff</p>
+  </div>
+  <div class="fig" id="route" role="navigation" aria-label="Sections in this issue"><svg id="map"></svg></div>
+  <p class="maptip">Click any stop to jump to that section.</p>
+</header>
+
+<section class="band" id="new">
+  <div class="wrap sec">
+    <header><div class="hop"><i></i>Stop 1</div><h2>Since last time</h2><p>Three things from the last couple of weeks that are worth your attention. I skipped the ones that aren't.</p></header>
+    <div class="news">
+      <div class="item"><div class="when">Dec 9</div><div><h3>FortiGuard Labs: AI agents are now part of your attack surface</h3><p>The 2027 predictions report from FortiGuard Labs has a clear theme: attackers are going after AI agents and the access they hold, and they're buying AI tooling as a service instead of building it. My practical takeaway: list what your AI agents can touch and give them the same least-privilege treatment you give service accounts.</p></div></div>
+      <div class="item"><div class="when">Dec 1</div><div><h3>Fortinet + AWS: AI guardrails and cloud SSE are on the way</h3><p>FortiAIGate (blocks prompt injection and sensitive data leaving in AI traffic) is coming to AWS Marketplace this quarter, with a fully hosted version in early Q1 2027. FortiSASE is a launch partner for Amazon VPC SSE connect, which drops the tunnels for cloud traffic. None of it is GA yet, so treat it as "plan for," not "deploy today."</p></div></div>
+      <div class="item"><div class="when">Dec 14</div><div><h3>Free webcast: OT security with ExxonMobil</h3><p>Fortinet is hosting an OT security session with ExxonMobil on Monday, Dec 14 at 2:00 PM ET. It's technically an investor webcast, but hearing an operator that size talk about OT is worth an hour if you run plants or field sites. <a href="https://investor.fortinet.com/news-releases/news-release-details/fortinet-host-ot-security-deep-dive-webcast-investors">Details and registration</a></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="patch">
+  <div class="wrap sec">
+    <header><div class="hop"><i></i>Stop 2</div><h2>Patch notes, translated</h2><p>Fortinet published 16 advisories on Dec 9. Here's what matters, in the order I'd tackle it.</p></header>
+    <div>
+      <div class="alert">
+        <p style="margin-bottom:8px"><span class="tag">Exploited in the wild</span><span class="tag q">CVSS 9.6</span></p>
+        <h3>FortiManager and FortiAnalyzer: patch this one first</h3>
+        <p>An authentication bypass in the admin interface (<a href="https://www.fortiguard.com/psirt/FG-IR-26-290">FG-IR-26-290</a>) is already being used against FortiManager. It hits <b>8.0.1 through 8.0.2</b> and <b>7.6.8</b>, including the Cloud versions. Move to <b>8.0.3</b> or <b>7.6.9</b>. Versions 7.4 and 7.2 aren't affected.</p>
+        <p>Yes, 7.6.8 is the build a lot of us moved to last month. Annoying, I know. 7.6.9 covers both this issue and the November ones.</p>
+        <p style="margin-bottom:4px"><b>Quick check:</b> run this and look for a file called <code>a_auth_keys.bak</code>. If it's there, call me.</p>
+        <div class="term"><pre><span class="p">FMG #</span> diagnose system filesystem list tmp</pre><button class="copy" data-copy="diagnose system filesystem list tmp">Copy</button></div>
+        <p style="margin:0"><b>Can't patch today?</b> Set trusted hosts on <i>every</i> admin account (one unrestricted admin leaves the box open) and limit GUI access to your admin IPs.</p>
+      </div>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Product</th><th>What it is</th><th>CVSS</th><th>Fixed in</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Product">FortiManager / FortiAnalyzer</td><td data-l="What it is"><a href="https://www.fortiguard.com/psirt/FG-IR-26-295">Path traversal in clusterd</a>, not known exploited</td><td data-l="CVSS" class="n">9.8</td><td data-l="Fixed in">8.0.2, 7.6.8, 7.4.12, 7.2.13</td></tr>
+            <tr><td data-l="Product">FortiWeb</td><td data-l="What it is"><a href="https://www.fortiguard.com/psirt/FG-IR-26-280">GUI auth bypass</a>, not known exploited, no virtual patch</td><td data-l="CVSS" class="n">9.8</td><td data-l="Fixed in">8.0.6, 7.6.10, 7.4.14, 7.2.13</td></tr>
+            <tr><td data-l="Product">FortiAuthenticator</td><td data-l="What it is"><a href="https://www.fortiguard.com/psirt/FG-IR-26-296">Weak password recovery</a>, not known exploited</td><td data-l="CVSS" class="n">9.1</td><td data-l="Fixed in">8.0.5, 6.6.12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px;font-size:15px;color:var(--mute)">The other 12 are High or lower. The full list is on <a href="https://www.fortiguard.com/psirt">FortiGuard PSIRT</a>, which is always the source of truth. Check it before you schedule a window.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band spot" id="spotlight">
+  <div class="wrap">
+    <div class="hop"><i></i>Stop 3 · Spotlight</div>
+    <div class="sec">
+      <div>
+        <h2>FortiDLP: data protection that doesn't start with a year of classifying files</h2>
+        <p>Most DLP projects stall in the classification phase. You spend months tagging data before you're allowed to block anything. FortiDLP flips that. It's a cloud-managed endpoint agent that watches where data <i>came from</i> and where it's <i>going</i>, so it can flag the customer list headed to a personal Gmail even after someone renamed it and pasted it into a new doc.</p>
+        <div class="cards">
+          <div class="card"><h3>Data lineage</h3><p>Tracks a file's origin and every copy, paste and edit after that. Renaming it doesn't hide it.</p></div>
+          <div class="card"><h3>GenAI guardrails</h3><p>Sees approved and unapproved AI tools, and can capture prompts and screens for an audit trail.</p></div>
+          <div class="card"><h3>Coaching first</h3><p>Nudges users in Teams or Slack, asks them to acknowledge, blocks, or isolates the endpoint. You pick.</p></div>
+          <div class="card"><h3>Insider risk</h3><p>Spots behavior that's out of the norm, like the 2 GB download the week someone gives notice.</p></div>
+          <div class="card"><h3>SaaS coverage</h3><p>Microsoft 365, Google Workspace and Box, alongside the endpoint.</p></div>
+          <div class="card"><h3>Wherever users are</h3><p>Windows, macOS, Linux, Windows on ARM and Azure Virtual Desktop. Policies still enforce offline.</p></div>
+        </div>
+      </div>
+      <div>
+        <a class="player" href="https://video.fortinet.com/products/fortidlp/1.0/fortidlp-training-demo-employee-data-exfiltration-education-prevention-and-investigation" aria-label="Watch the FortiDLP data exfiltration demo on Fortinet's video library">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1d20"/><stop offset="1" stop-color="#2a1210"/></linearGradient></defs>
+            <rect width="640" height="360" fill="url(#g)"/>
+            <g opacity=".9">
+              <rect x="60" y="70" width="150" height="190" rx="4" fill="#2b2e33"/>
+              <rect x="78" y="94" width="96" height="10" rx="3" fill="#5b6067"/><rect x="78" y="114" width="114" height="8" rx="3" fill="#41454b"/><rect x="78" y="130" width="104" height="8" rx="3" fill="#41454b"/><rect x="78" y="146" width="110" height="8" rx="3" fill="#41454b"/>
+              <path d="M210 165 C300 165 320 120 420 120" fill="none" stroke="#da291c" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+              <rect x="420" y="80" width="160" height="90" rx="10" fill="#2b2e33"/>
+              <circle cx="450" cy="110" r="10" fill="#5b6067"/><rect x="470" y="104" width="90" height="10" rx="3" fill="#5b6067"/><rect x="440" y="134" width="120" height="8" rx="3" fill="#41454b"/>
+              <rect x="410" y="200" width="180" height="46" rx="10" fill="#da291c"/>
+              <rect x="428" y="214" width="110" height="9" rx="3" fill="#fff" opacity=".9"/><rect x="428" y="230" width="80" height="7" rx="3" fill="#fff" opacity=".6"/>
+            </g>
+            <g class="pb"><circle cx="320" cy="168" r="44" fill="#fff"/><path d="M306 146 L344 168 L306 190 Z" fill="#da291c"/></g>
+          </svg>
+          <div class="cap"><b>Watch the demo: stopping employee data exfiltration</b>Fortinet video library · education, prevention and investigation in one flow</div>
+        </a>
+        <ul class="links">
+          <li><a href="https://video.fortinet.com/products/fortidlp/1.0/what-s-new-in-fortidlp-h1-2026">What's new in FortiDLP (H1 2026) <span>video, about 6 min</span></a></li>
+          <li><a href="https://video.fortinet.com/products/fortidlp/1.0/fortidlp-overview-how-fortidlp-works">How FortiDLP works <span>video</span></a></li>
+          <li><a href="https://fortinetcloudcse.github.io/data-security-101/">Data Security 101 hands-on lab <span>15 use cases</span></a></li>
+          <li><a href="https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/fortidlp.pdf">FortiDLP data sheet <span>PDF</span></a></li>
+          <li><a href="https://www.fortinet.com/products/fortidlp">Product page <span>fortinet.com</span></a></li>
+        </ul>
+        <div class="honest">
+          <h3>My honest take</h3>
+          <p>It's a great fit if you're writing an AI acceptable-use policy and need to know who's pasting what into which chatbot, or if departing employees keep walking off with data. Two caveats: it's another endpoint agent, so roll it out like one, and prompt and screen capture will get HR and legal's attention. Bring them in early, not after the pilot.</p>
+          <p style="margin:0">Want to see it against your own workflows? I'll set up 30 minutes. No slides, I promise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cli">
+  <div class="wrap sec">
+    <header><div class="hop"><i></i>Stop 4</div><h2>CLI corner</h2><p>Small tricks for the FortiGates you already own. This one comes from the Fortinet Community.</p></header>
+    <div>
+      <h3>Find everything that touches an interface, in one command</h3>
+      <p>Before you repurpose a port, you want to know every policy, route, zone and VIP that references it. The <code>-f</code> flag on grep prints each match with its full config block around it, so you see the whole object instead of one orphaned line.</p>
+      <div class="term"><pre><span class="p">FGT #</span> show | grep -f port2
+<span class="c"># more than one at a time:</span>
+<span class="p">FGT #</span> show | grep -f 'wan1\|port3'</pre><button class="copy" data-copy="show | grep -f port2">Copy</button></div>
+      <h3>Bonus: when the GUI log viewer chokes</h3>
+      <p>Filter logs right from the CLI. This pulls the last five traffic logs between two hosts:</p>
+      <div class="term"><pre><span class="p">FGT #</span> execute log filter reset
+<span class="p">FGT #</span> execute log filter category 0
+<span class="p">FGT #</span> execute log filter field srcip 10.1.1.25
+<span class="p">FGT #</span> execute log filter field dstip 8.8.8.8
+<span class="p">FGT #</span> execute log filter view-lines 5
+<span class="p">FGT #</span> execute log display</pre><button class="copy" data-copy="execute log filter reset
+execute log filter category 0
+execute log filter field srcip 10.1.1.25
+execute log filter field dstip 8.8.8.8
+execute log filter view-lines 5
+execute log display">Copy</button></div>
+      <p style="font-size:15px;color:var(--mute)">Sources: Fortinet Community tips on <a href="https://community.fortinet.com/fortigate-3/technical-tip-the-usage-of-grep-filter-command-on-the-fortigate-cli-96797">grep filters</a> and <a href="https://community.fortinet.com/fortigate-3/technical-tip-how-to-narrow-down-specific-logs-from-cli-of-the-fortigate-193156">narrowing logs from the CLI</a>. Swap in your own IPs, obviously.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trivia">
+  <div class="wrap">
+    <div class="hop"><i></i>Stop 5</div>
+    <h2>Trivia for the holiday party</h2>
+    <div class="facts" style="margin-top:18px">
+      <div class="fact"><div class="big">ApSecure</div><p>Fortinet wasn't always Fortinet. The Xie brothers started it in 2000 as Appligation, renamed it ApSecure, then landed on Fortinet, short for "Fortified Networks."</p></div>
+      <div class="fact"><div class="big">2002</div><p>The year the first FortiGate shipped. If you still have one of those in a closet, I'd love a picture.</p></div>
+      <div class="fact"><div class="big">100B+</div><p>Security events FortiGuard Labs processes every day. That's where your signature and reputation updates come from.</p></div>
+      <div class="fact"><div class="big">1,474</div><p>Patents Fortinet held worldwide as of September 30, 2026, a lot of them on the custom ASICs inside your FortiGate.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band reply" id="reply">
+  <div class="wrap sec">
+    <header><div class="hop"><i></i>Last stop</div><h2>Your turn</h2></header>
+    <div>
+      <p>Hit reply with a question, a topic you want covered, or a product you want in the spotlight next. I'll answer the best one (anonymously) in the next issue.</p>
+      <p>And if a two-week cadence turns out to be too much, tell me that too.</p>
+      <span class="next">Next issue: January 7. Everyone gets the holidays off, me included.</span>
+    </div>
+  </div>
+</section>
+
+<footer class="band wrap">
+  <p><b>The Debug Flow</b> is a personal note from your Fortinet account team. It isn't an official Fortinet publication. Product details and advisory data come from Fortinet's public sites as of the issue date; always confirm advisories on FortiGuard PSIRT before you act. Don't want these? Reply "pass" and you're off the list, no hard feelings.</p>
+</footer>
+
+<script>
+{
+const stops=[["new","Since last time"],["patch","Patch notes"],["spotlight","Spotlight: FortiDLP"],["cli","CLI corner"],["trivia","Trivia"],["reply","Your turn"]];
+const s=document.getElementById('map');
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,n=stops.length;let pts=[],path='',lab='';
+  if(W<560){
+    const x=34,top=24,step=(H-48)/(n-1);
+    pts=stops.map((_,i)=>[x,top+i*step]);
+    path=`M${x} 0 L${x} ${H}`;
+    lab=pts.map(([px,py],i)=>`<text x="${px+30}" y="${py+6}" font-size="17" font-weight="600">${esc(stops[i][1])}</text>`);
+  }else{
+    const m=70,mid=H*.5,amp=H*.2,step=(W-2*m)/(n-1);
+    pts=stops.map((_,i)=>[m+i*step,mid+(i%2?amp:-amp)]);
+    path=`M0 ${mid}`;let prev=[0,mid];
+    pts.forEach(p=>{const cx=(prev[0]+p[0])/2;path+=` C${cx} ${prev[1]} ${cx} ${p[1]} ${p[0]} ${p[1]}`;prev=p});
+    path+=` C${(prev[0]+W)/2} ${prev[1]} ${(prev[0]+W)/2} ${mid} ${W} ${mid}`;
+    const fs=W<820?15:17;
+    lab=pts.map(([px,py],i)=>{const up=i%2===0;return `<text x="${px}" y="${up?py-34:py+46}" text-anchor="middle" font-size="${fs}" font-weight="600">${esc(stops[i][1])}</text>`});
+  }
+  const dots=pts.map(([px,py],i)=>`<a href="#${stops[i][0]}" aria-label="${esc(stops[i][1])}"><circle cx="${px}" cy="${py}" r="26" fill="transparent"/><circle class="st" cx="${px}" cy="${py}" r="15" fill="var(--bg)" stroke="${i===2?'var(--teal)':'var(--red)'}" stroke-width="6"/>${lab[i]}</a>`).join('');
+  s.innerHTML=`<path d="${path}" fill="none" stroke="var(--line)" stroke-width="22" stroke-linecap="round" opacity=".55"/><path d="${path}" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/><circle r="6" fill="var(--ink)" class="pkt"><animateMotion dur="9s" repeatCount="indefinite" path="${path}"/></circle>${dots}`;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){const p=s.querySelector('.pkt');p&&p.remove()}
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const info=document.getElementById('info');
+info.addEventListener('click',e=>{e.stopPropagation();info.setAttribute('aria-expanded',info.getAttribute('aria-expanded')==='true'?'false':'true')});
+document.addEventListener('click',()=>info.setAttribute('aria-expanded','false'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')info.setAttribute('aria-expanded','false')});
+const root=document.documentElement,btn=document.getElementById('mode');
+const setMode=m=>{root.dataset.mode=m;root.style.colorScheme=m;document.body.style.colorScheme=m;btn.setAttribute('aria-checked',String(m==='dark'))};
+let saved=null;try{saved=localStorage.getItem('tdf-theme')}catch(e){}
+setMode(saved||root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+btn.addEventListener('click',()=>{const m=root.dataset.mode==='dark'?'light':'dark';setMode(m);try{localStorage.setItem('tdf-theme',m)}catch(e){}});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)}));
+}
+</script>
+</body>
+</html>
