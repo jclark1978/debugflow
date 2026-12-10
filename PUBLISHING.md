@@ -29,7 +29,7 @@ Every issue opens with a short personal note from Jeff, in the panel titled "A n
 
 ## Sections (same six stops every issue, after the note)
 
-1. **Since last time.** Three items max from the last two weeks, each with a date and a plain-English "so what." Anything not GA is "plan for," never "deploy."
+1. **Since last time.** Three items max from the last two weeks, newest date first (an upcoming event dates highest, so it goes on top), each with a date and a plain-English "so what." Anything not GA is "plan for," never "deploy."
 2. **Patch notes, translated.** Only criticals and anything known exploited, in the order to patch. Include fixed versions, a quick check command if the advisory gives one, and the stopgap. FortiGuard PSIRT is the source of truth.
 3. **Spotlight.** One product: the problem it solves, six capability cards, a demo video card linking to video.fortinet.com, two to five links (videos, hands-on labs, data sheet), and an "honest take" box with real caveats. One soft offer at most.
 4. **CLI corner.** One Fortinet Community tip for gear customers already own, copyable, with the source linked. Flag it in the PR for Jeff to test on a current FortiOS build.
