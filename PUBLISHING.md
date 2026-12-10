@@ -18,6 +18,12 @@ Instructions for whoever drafts the next issue (usually the scheduled Claude run
 6. Run `python3 scripts/build.py`.
 7. On a branch named `issue-<number>`, commit and open a PR to `main`. In the PR body: the teaser email text (see below), a list of every source used, and anything Jeff must verify by hand (CLI tips, anything with mixed sources).
 
+## Before opening the PR (must pass every time)
+
+- [ ] The new issue page has the GoatCounter script just before `</body>`: `<script data-goatcounter="https://debugflow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`. `scripts/build.py` refuses to run if any issue is missing it.
+- [ ] The teaser email link is tagged: `https://debugflow.fortijeff.com/<number>/?campaign=issue<number>&ref=email`.
+- [ ] No em dashes anywhere on the page or in the email.
+
 ## A note from your SE (top of every issue)
 
 Every issue opens with a short personal note from Jeff, in the panel titled "A note from your SE," signed "Jeff." This is the part Jeff and Claude write together, so never publish a note Jeff hasn't shaped:

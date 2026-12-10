@@ -7,6 +7,11 @@ Each issue lives in its own folder named by its number, e.g. /0/, /1/, /2/.
 import html, json, datetime, pathlib
 
 root = pathlib.Path(__file__).resolve().parent.parent
+GC = 'data-goatcounter="https://debugflow.goatcounter.com/count"'
+missing = [str(d) for d in sorted(root.iterdir()) if d.is_dir() and d.name.isdigit() and GC not in (d / "index.html").read_text()]
+if missing:
+    raise SystemExit("GoatCounter script missing from issue page(s): " + ", ".join(missing) + ". Copy it from the previous issue, just before </body>.")
+
 issues = sorted(json.loads((root / "issues.json").read_text()), key=lambda i: i["number"], reverse=True)
 
 def fmt(d):
