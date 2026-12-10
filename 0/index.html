@@ -50,7 +50,8 @@ p{margin:0 0 14px;max-width:68ch}
 :root[data-mode=dark] .mode .sun{color:var(--mute)}
 :root[data-mode=dark] .mode .moon{color:#f2d06b}
 @media(prefers-reduced-motion:reduce){.knob,.mode svg{transition:none}}
-.letter{margin-top:22px;max-width:70ch}
+.letter{margin-top:26px;max-width:820px;background:var(--panel);border-radius:0 20px 20px 20px;padding:clamp(20px,3vw,32px);border-left:6px solid var(--red)}
+.noteh{font-size:clamp(20px,2.4vw,24px);font-weight:800;margin:0 0 12px;color:var(--ink)}
 .letter p{font-size:17.5px;color:var(--soft);margin-bottom:12px}
 .letter .sig{font:800 22px "Inter Tight",sans-serif;color:var(--redink);margin:4px 0 0}
 .from{display:flex;gap:14px;flex-wrap:wrap}
@@ -147,14 +148,15 @@ footer p{max-width:90ch}
       <div class="trow"><h1>The Debug <span class="fl">Flow</span></h1><button class="info" id="info" type="button" aria-label="Why the name?" aria-describedby="tip" aria-expanded="false">i</button><span class="tip" id="tip" role="tooltip"><b>Why the name?</b> <code>diagnose debug flow</code> is the command that answers "where did my packet go?" This newsletter tries to do the same for Fortinet news.</span></div>
     </div>
     </div>
-  <div class="letter">
+  <section class="letter" id="note" aria-labelledby="noteh">
+    <h2 class="noteh" id="noteh">A note from your SE</h2>
     <p>A few weeks ago I was walking a customer through the AI features already in FortiOS 8.0, plus a few that are on the way. I was talking like everyone already knew about this stuff, until he stopped me: "Dude, why didn't I know about any of this?"</p>
     <p>The more I thought about it, the more I realized that working for the vendor, I see what's new every day, and it's easy to forget that sometimes <em>you</em> don't. That's on me.</p>
     <p>So here's my fix. Every couple of weeks, I'll be sending out a little newsletter we're calling <i>The Debug Flow</i>. We'll cover what's new at Fortinet, what you should be patching, a product or two worth a closer look, and some practical tips to help you get more out of what you already own. Nothing too salesy (okay, maybe a little 😉). The goal is simple: keep you informed and make sure you're getting the most out of your Fortinet investment.</p>
     <p>One heads-up: some of what I share will be new enough that I wouldn't run it in production yet. FortiOS 8.0 is a good example: great AI features, but it's still a feature build that changes often. I'd rather you know it's there and decide when it fits.</p>
     <p>If something here is useful, tell John or me and we'll dig in with you. If something isn't worth your time, tell me that too. This is for you.</p>
     <p class="sig">Jeff</p>
-  </div>
+  </section>
   <div class="fig" id="route" role="navigation" aria-label="Sections in this issue"><svg id="map"></svg></div>
   <p class="maptip">Click any stop to jump to that section.</p>
 </header>

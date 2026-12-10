@@ -12,13 +12,22 @@ Instructions for whoever drafts the next issue (usually the scheduled Claude run
 
 1. Find the newest issue number in `issues.json`. The new issue is that number + 1.
 2. Research (see below). Only use public sources and link every claim.
-3. Copy the previous issue folder to `<new number>/index.html` and replace the content. Keep the design, the light/dark switch, the route map, the info tooltip and the footer disclaimer.
+3. Copy the previous issue folder to `<new number>/index.html` and replace the content. Keep the design, the light/dark switch, the SE note panel, the route map, the info tooltip and the footer disclaimer.
 4. Update the `<title>`, the meta description and og tags, the issue line (number and date), and the "Next issue" date in the last stop.
 5. Add the issue to `issues.json` (`number`, `date`, `title`, `spotlight`, `summary`).
 6. Run `python3 scripts/build.py`.
 7. On a branch named `issue-<number>`, commit and open a PR to `main`. In the PR body: the teaser email text (see below), a list of every source used, and anything Jeff must verify by hand (CLI tips, anything with mixed sources).
 
-## Sections (same six stops every issue)
+## A note from your SE (top of every issue)
+
+Every issue opens with a short personal note from Jeff, in the panel titled "A note from your SE," signed "Jeff." This is the part Jeff and Claude write together, so never publish a note Jeff hasn't shaped:
+
+- Draft two to four short paragraphs on the issue's biggest theme, or something Jeff saw in the field. Conversational, first person, one point of view.
+- In the PR body, put "SE note: needs Jeff" at the top, and offer two or three other angles he could take.
+- In the run's thread, ask Jeff what's on his mind this cycle and offer the same angles, so he can answer in a sentence or two.
+- When Jeff sends his own wording, use it nearly word for word, only tightening and keeping the no-em-dash rule.
+
+## Sections (same six stops every issue, after the note)
 
 1. **Since last time.** Three items max from the last two weeks, each with a date and a plain-English "so what." Anything not GA is "plan for," never "deploy."
 2. **Patch notes, translated.** Only criticals and anything known exploited, in the order to patch. Include fixed versions, a quick check command if the advisory gives one, and the stopgap. FortiGuard PSIRT is the source of truth.
