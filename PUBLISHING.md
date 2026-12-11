@@ -33,14 +33,15 @@ Every issue opens with a short personal note from Jeff, in the panel titled "A n
 - In the run's thread, ask Jeff what's on his mind this cycle and offer the same angles, so he can answer in a sentence or two.
 - When Jeff sends his own wording, use it nearly word for word, only tightening and keeping the no-em-dash rule.
 
-## Sections (same six stops every issue, after the note)
+## Sections (same seven stops every issue, after the note)
 
 1. **Since last time.** Three items max from the last two weeks, in date order, oldest first, so an upcoming event lands last, each with a date and a plain-English "so what." Anything not GA is "plan for," never "deploy."
 2. **Patch notes, translated.** Only criticals and anything known exploited, in the order to patch. Include fixed versions, a quick check command if the advisory gives one, and the stopgap. FortiGuard PSIRT is the source of truth.
 3. **Spotlight.** One product: the problem it solves, six capability cards, a demo video card linking to video.fortinet.com, two to five links (videos, hands-on labs, data sheet), and an "honest take" box with real caveats. One soft offer at most.
-4. **CLI corner.** One Fortinet Community tip for gear customers already own, copyable, with the source linked. Flag it in the PR for Jeff to test on a current FortiOS build.
-5. **Trivia.** Two to four sourced facts.
-6. **Your turn.** Ask for replies and spotlight requests, and give the next issue date.
+4. **From the headlines.** One story from the wider security news cycle (government guidance like NSA or CISA advisories, a major breach, new regulation) and where Fortinet fits. Explain what happened and why it matters in plain English, then cards on the Fortinet products and versions that already address it, a "My take" box with a practical first step, and links to Fortinet's own coverage (blog, FortiGuard Threat Signal, docs). Ground every Fortinet claim in a Fortinet source.
+5. **CLI corner.** One Fortinet Community tip for gear customers already own, copyable, with the source linked. Flag it in the PR for Jeff to test on a current FortiOS build.
+6. **Trivia.** Two to four sourced facts.
+7. **Your turn.** Ask for replies and spotlight requests, and give the next issue date.
 
 ## Where to research
 
@@ -49,6 +50,7 @@ Every issue opens with a short personal note from Jeff, in the panel titled "A n
 | Since last time | Fortinet newsroom and investor releases, the Fortinet blog, FortiGuard Labs threat research |
 | Patch notes | FortiGuard PSIRT RSS (`https://filestore.fortinet.com/fortiguard/rss/ir.xml`) and each advisory page, CISA KEV |
 | Spotlight | Product page, data sheet, video.fortinet.com, docs.fortinet.com, Fortinet workshops at fortinetcloudcse.github.io, the latest "what's new" |
+| From the headlines | NSA, CISA and NCSC advisories, major security news outlets, then Fortinet's blog, FortiGuard Threat Signal reports and docs.fortinet.com for the Fortinet angle |
 | CLI corner | community.fortinet.com technical tips, the FortiOS CLI troubleshooting cheat sheet |
 | Trivia | fortinet.com About Us, company history, FortiGuard reports |
 

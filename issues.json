@@ -4,6 +4,6 @@
     "date": "2026-12-10",
     "title": "Welcome to The Debug Flow",
     "spotlight": "FortiDLP",
-    "summary": "Why this newsletter exists, the December 9 FortiManager and FortiAnalyzer advisory that's being exploited, a FortiDLP spotlight, and a grep trick for finding everything that touches an interface."
+    "summary": "Why this newsletter exists, the December 9 FortiManager and FortiAnalyzer advisory that's being exploited, a FortiDLP spotlight, what the NSA's post-quantum push means for your VPNs, and a grep trick for finding everything that touches an interface."
   }
 ]

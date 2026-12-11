@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Debug Flow, issue 0</title>
-<meta name="description" content="Issue 0 of The Debug Flow: what's new at Fortinet, the December 9 PSIRT advisories in plain English, a FortiDLP spotlight, a CLI tip and trivia.">
+<meta name="description" content="Issue 0 of The Debug Flow: what's new at Fortinet, the December 9 PSIRT advisories in plain English, a FortiDLP spotlight, post-quantum crypto in the headlines, a CLI tip and trivia.">
 <meta property="og:title" content="The Debug Flow, issue 0">
 <meta property="og:description" content="What's new at Fortinet, what to patch, a FortiDLP spotlight, and a CLI trick for the gear you already own.">
 <meta property="og:type" content="article">
@@ -135,7 +135,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 footer{font-size:14px;color:var(--mute)}
 footer p{max-width:90ch}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.sec,.spot .sec{grid-template-columns:minmax(0,1fr);gap:8px}}
-@media(max-width:600px){header.band{padding-top:66px}.cards{grid-template-columns:minmax(0,1fr)}.fig{height:430px}.item{grid-template-columns:minmax(0,1fr)}.when{width:auto}table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}}
+@media(max-width:600px){header.band{padding-top:66px}.cards{grid-template-columns:minmax(0,1fr)}.fig{height:490px}.item{grid-template-columns:minmax(0,1fr)}.when{width:auto}table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}}
 </style>
 </head>
 <body>
@@ -251,9 +251,34 @@ footer p{max-width:90ch}
   </div>
 </section>
 
+<section class="band" id="headlines">
+  <div class="wrap sec">
+    <header><div class="hop"><i></i>Stop 4</div><h2>From the headlines</h2><p>One story from the wider security news, and where Fortinet fits into it.</p></header>
+    <div>
+      <h3 style="font-size:22px">Post-quantum crypto just got a deadline</h3>
+      <p>On Dec 1 the NSA published <a href="https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/">"Immediate Actions to Push Toward Post-Quantum,"</a> telling owners and vendors of National Security Systems to speed up their move to post-quantum cryptography (PQC) now. CISA, the White House's ONCD and the UK's NCSC followed with similar guidance. The hard dates: starting <b>January 1, 2027</b>, new national security acquisitions have to meet the CNSA 2.0 standard, and gear that can't gets phased out by the end of 2030.</p>
+      <p>Not federal? It still matters. The concern is "harvest now, decrypt later": someone records your encrypted traffic today and decrypts it once quantum computers can. If your data needs to stay private for ten years (health records, IP, financials), the clock is already running. To be clear, nobody is saying RSA or elliptic curve is broken today. The message is "start moving," not "panic."</p>
+      <p>One cleanup you can do this week: the advisory calls out IKE Diffie-Hellman groups 22 through 24 as weak. If any of your VPN proposals still list them (or the old groups 1, 2 or 5), pull them out.</p>
+      <h3 style="margin-top:22px">Where Fortinet already fits</h3>
+      <div class="cards" style="margin-top:10px">
+        <div class="card"><h3>Quantum-safe IPsec</h3><p>FortiGate has supported post-quantum key exchange (ML-KEM) in IPsec since FortiOS 7.6.1, layered on top of classic Diffie-Hellman as a hybrid. FortiOS 8.0 adds ML-DSA certificates between peers.</p></div>
+        <div class="card"><h3>Inspection that doesn't break</h3><p>Browsers already use hybrid PQC in TLS 1.3. FortiOS 7.6.5 handles it in flow-mode SSL deep inspection, so those sessions keep working.</p></div>
+        <div class="card"><h3>Find your weak crypto</h3><p>FortiManager can inventory the crypto on your managed FortiGates, and FortiAnalyzer reports where weak algorithms are still in use.</p></div>
+        <div class="card"><h3>Beyond the firewall</h3><p>FortiClient and EMS 8.0.1 bring PQC key exchange to remote-access IPsec. FortiWeb, FortiADC and FortiNDR Cloud have PQC support too.</p></div>
+      </div>
+      <div class="honest">
+        <h3>My take</h3>
+        <p>Start with an inventory, then pilot. Pick one site-to-site tunnel between two FortiGates on 7.6.x, turn on ML-KEM, and check setup time and throughput before you roll it wider. Both ends have to support it, so third-party peers are where you'll hit snags. One nuance for federal and defense customers: CNSA 2.0 calls for ML-KEM-1024, so pick that over 768.</p>
+        <p style="margin:0">Want help building the inventory or picking the first tunnel? That's a fun one. Let me know.</p>
+      </div>
+      <p style="margin-top:16px;font-size:15px;color:var(--mute)">Go deeper: Fortinet CISO Carl Windsor's <a href="https://www.fortinet.com/blog/ciso-collective/nsa-advisory-transition-immediately-post-quantum-cryptography-what-you-need-to-know">take on the NSA advisory</a>, the <a href="https://www.fortiguard.com/threat-signal-report/6690/nsa-post-quantum-cryptography-advisory">FortiGuard Threat Signal</a> with product-by-product guidance, and the <a href="https://docs.fortinet.com/document/fortigate/7.6.5/administration-guide/229631">FortiOS 7.6.5 guide to PQC for IPsec</a>.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="cli">
   <div class="wrap sec">
-    <header><div class="hop"><i></i>Stop 4</div><h2>CLI corner</h2><p>Small tricks for the FortiGates you already own. This one comes from the Fortinet Community.</p></header>
+    <header><div class="hop"><i></i>Stop 5</div><h2>CLI corner</h2><p>Small tricks for the FortiGates you already own. This one comes from the Fortinet Community.</p></header>
     <div>
       <h3>Find everything that touches an interface, in one command</h3>
       <p>Before you repurpose a port, you want to know every policy, route, zone and VIP that references it. The <code>-f</code> flag on grep prints each match with its full config block around it, so you see the whole object instead of one orphaned line.</p>
@@ -280,7 +305,7 @@ execute log display">Copy</button></div>
 
 <section class="band" id="trivia">
   <div class="wrap">
-    <div class="hop"><i></i>Stop 5</div>
+    <div class="hop"><i></i>Stop 6</div>
     <h2>Trivia for the holiday party</h2>
     <div class="facts" style="margin-top:18px">
       <div class="fact"><div class="big">ApSecure</div><p>Fortinet wasn't always Fortinet. The Xie brothers started it in 2000 as Appligation, renamed it ApSecure, then landed on Fortinet, short for "Fortified Networks."</p></div>
@@ -308,7 +333,7 @@ execute log display">Copy</button></div>
 
 <script>
 {
-const stops=[["new","What's new"],["patch","Patch notes"],["spotlight","Spotlight: FortiDLP"],["cli","CLI corner"],["trivia","Trivia"],["reply","Your turn"]];
+const stops=[["new","What's new"],["patch","Patch notes"],["spotlight","Spotlight: FortiDLP"],["headlines","Headlines: PQC"],["cli","CLI corner"],["trivia","Trivia"],["reply","Your turn"]];
 const s=document.getElementById('map');
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const draw=()=>{
