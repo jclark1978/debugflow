@@ -256,22 +256,25 @@ footer p{max-width:90ch}
     <header><div class="hop"><i></i>Stop 4</div><h2>From the headlines</h2><p>One story from the wider security news, and where Fortinet fits into it.</p></header>
     <div>
       <h3 style="font-size:22px">Post-quantum crypto just got a deadline</h3>
-      <p>On Dec 1 the NSA published <a href="https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/">"Immediate Actions to Push Toward Post-Quantum,"</a> telling owners and vendors of National Security Systems to speed up their move to post-quantum cryptography (PQC) now. CISA, the White House's ONCD and the UK's NCSC followed with similar guidance. The hard dates: starting <b>January 1, 2027</b>, new national security acquisitions have to meet the CNSA 2.0 standard, and gear that can't gets phased out by the end of 2030.</p>
-      <p>Not federal? It still matters. The concern is "harvest now, decrypt later": someone records your encrypted traffic today and decrypts it once quantum computers can. If your data needs to stay private for ten years (health records, IP, financials), the clock is already running. To be clear, nobody is saying RSA or elliptic curve is broken today. The message is "start moving," not "panic."</p>
-      <p>One cleanup you can do this week: the advisory calls out IKE Diffie-Hellman groups 22 through 24 as weak. If any of your VPN proposals still list them (or the old groups 1, 2 or 5), pull them out.</p>
-      <h3 style="margin-top:22px">Where Fortinet already fits</h3>
+      <p>On Dec 1 the <a href="https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/">NSA told</a> owners and vendors of National Security Systems to speed up their move to post-quantum cryptography (PQC), and CISA, the White House's ONCD and the UK's NCSC followed. Starting <b>January 1, 2027</b>, new national security purchases have to meet the CNSA 2.0 standard.</p>
+      <p>Not federal? The worry is "harvest now, decrypt later": traffic recorded today gets decrypted once quantum computers catch up. Nothing is broken today, so the message is start moving, not panic.</p>
+      <h3 style="margin-top:22px">The good news: it's already in FortiOS</h3>
+      <p>Quantum-safe VPNs on a FortiGate are built into FortiOS. No extra license, no new SKU, just firmware.</p>
       <div class="cards" style="margin-top:10px">
-        <div class="card"><h3>Quantum-safe IPsec</h3><p>FortiGate has supported post-quantum key exchange (ML-KEM) in IPsec since FortiOS 7.6.1, layered on top of classic Diffie-Hellman as a hybrid. FortiOS 8.0 adds ML-DSA certificates between peers.</p></div>
-        <div class="card"><h3>Inspection that doesn't break</h3><p>Browsers already use hybrid PQC in TLS 1.3. FortiOS 7.6.5 handles it in flow-mode SSL deep inspection, so those sessions keep working.</p></div>
-        <div class="card"><h3>Find your weak crypto</h3><p>FortiManager can inventory the crypto on your managed FortiGates, and FortiAnalyzer reports where weak algorithms are still in use.</p></div>
-        <div class="card"><h3>Beyond the firewall</h3><p>FortiClient and EMS 8.0.1 bring PQC key exchange to remote-access IPsec. FortiWeb, FortiADC and FortiNDR Cloud have PQC support too.</p></div>
+        <div class="card"><h3>Quantum-safe IPsec</h3><p>ML-KEM key exchange, layered on classic Diffie-Hellman as a hybrid, since FortiOS 7.6.1.</p></div>
+        <div class="card"><h3>Inspection keeps working</h3><p>FortiOS 7.6.5 handles the hybrid PQC that browsers already use in TLS 1.3 deep inspection.</p></div>
+        <div class="card"><h3>Find your weak crypto</h3><p>FortiManager inventories crypto across your FortiGates, and FortiAnalyzer reports weak algorithms.</p></div>
+        <div class="card"><h3>Beyond the firewall</h3><p>FortiClient and EMS 8.0.1 add PQC to remote-access IPsec.</p></div>
+      </div>
+      <div class="alert" style="margin:18px 0 0">
+        <h3>Still on FortiOS 7.4?</h3>
+        <p style="margin:0">PQC lives in 7.6, and 7.4 reaches End of Engineering Support on <b>May 11, 2027</b>, about five months from now. After that, no more patches or bug fixes. If 7.6 isn't on your upgrade plan yet, now's the time. (Dates from <a href="https://support.fortinet.com/">Fortinet's Product Life Cycle</a> list.)</p>
       </div>
       <div class="honest">
         <h3>My take</h3>
-        <p>Start with an inventory, then pilot. Pick one site-to-site tunnel between two FortiGates on 7.6.x, turn on ML-KEM, and check setup time and throughput before you roll it wider. Both ends have to support it, so third-party peers are where you'll hit snags. One nuance for federal and defense customers: CNSA 2.0 calls for ML-KEM-1024, so pick that over 768.</p>
-        <p style="margin:0">Want help building the inventory or picking the first tunnel? That's a fun one. Let me know.</p>
+        <p style="margin:0">Inventory first, then pilot ML-KEM on one FortiGate-to-FortiGate tunnel. While you're in there, pull IKE DH groups 22 through 24 (the advisory calls them weak) and the old 1, 2 and 5. Federal or defense? CNSA 2.0 wants ML-KEM-1024, not 768.</p>
       </div>
-      <p style="margin-top:16px;font-size:15px;color:var(--mute)">Go deeper: Fortinet CISO Carl Windsor's <a href="https://www.fortinet.com/blog/ciso-collective/nsa-advisory-transition-immediately-post-quantum-cryptography-what-you-need-to-know">take on the NSA advisory</a>, the <a href="https://www.fortiguard.com/threat-signal-report/6690/nsa-post-quantum-cryptography-advisory">FortiGuard Threat Signal</a> with product-by-product guidance, and the <a href="https://docs.fortinet.com/document/fortigate/7.6.5/administration-guide/229631">FortiOS 7.6.5 guide to PQC for IPsec</a>.</p>
+      <p style="margin-top:16px;font-size:15px;color:var(--mute)">Go deeper: <a href="https://www.fortinet.com/blog/ciso-collective/nsa-advisory-transition-immediately-post-quantum-cryptography-what-you-need-to-know">Fortinet's CISO on the NSA advisory</a>, the <a href="https://www.fortiguard.com/threat-signal-report/6690/nsa-post-quantum-cryptography-advisory">FortiGuard Threat Signal</a>, and the <a href="https://docs.fortinet.com/document/fortigate/7.6.5/administration-guide/229631">FortiOS 7.6 PQC IPsec guide</a>.</p>
     </div>
   </div>
 </section>
