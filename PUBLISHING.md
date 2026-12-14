@@ -40,7 +40,7 @@ Every issue opens with a short personal note from Jeff, in the panel titled "A n
 3. **Spotlight.** One product: the problem it solves, six capability cards, a demo video card linking to video.fortinet.com, two to five links (videos, hands-on labs, data sheet), and an "honest take" box with real caveats. One soft offer at most.
 4. **From the headlines.** One story from the wider security news cycle (government guidance like NSA or CISA advisories, a major breach, new regulation) and where Fortinet fits. Explain what happened and why it matters in plain English, then cards on the Fortinet products and versions that already address it, a "My take" box with a practical first step, and links to Fortinet's own coverage (blog, FortiGuard Threat Signal, docs). Ground every Fortinet claim in a Fortinet source.
 5. **CLI corner.** One Fortinet Community tip for gear customers already own, copyable, with the source linked. Flag it in the PR for Jeff to test on a current FortiOS build.
-6. **Trivia.** Two to four sourced facts.
+6. **Did you know?** Two to four sourced fun facts. Heading is always "Did you know?".
 7. **Your turn.** Ask for replies and spotlight requests, and give the next issue date.
 
 ## Where to research
@@ -52,7 +52,7 @@ Every issue opens with a short personal note from Jeff, in the panel titled "A n
 | Spotlight | Product page, data sheet, video.fortinet.com, docs.fortinet.com, Fortinet workshops at fortinetcloudcse.github.io, the latest "what's new" |
 | From the headlines | NSA, CISA and NCSC advisories, major security news outlets, then Fortinet's blog, FortiGuard Threat Signal reports and docs.fortinet.com for the Fortinet angle |
 | CLI corner | community.fortinet.com technical tips, the FortiOS CLI troubleshooting cheat sheet |
-| Trivia | fortinet.com About Us, company history, FortiGuard reports |
+| Did you know? | fortinet.com About Us, company history, FortiGuard reports |
 
 Spotlight backlog, in rough order: FortiAIGate, FortiAnalyzer features people own but don't use, FortiSASE, FortiNDR, FortiDeceptor, FortiSwitch and FortiLink tricks, FortiSIEM. Skip one that was already covered.
 
