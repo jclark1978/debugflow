@@ -67,3 +67,7 @@ Spotlight backlog, in rough order: FortiAIGate, FortiAnalyzer features people ow
 ## Teaser email (goes in the PR body)
 
 Plain text, sent by Jeff from Outlook. Subject line plus three or four one-line teasers (patch alert, spotlight, CLI tip) and the link `https://debugflow.fortijeff.com/<number>/?campaign=issue<number>&ref=email` (the tags let GoatCounter count email clicks separately). Under 120 words. No em dashes.
+
+## Links rule
+
+Every item that references an outside announcement, article, report or fact gets a link to its source, preferably Fortinet's own page (newsroom, blog, FortiGuard, docs). Check the source's date matches the date on the item. Did you know? facts get a Sources line under them.
