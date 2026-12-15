@@ -24,6 +24,14 @@ Instructions for whoever drafts the next issue (usually the scheduled Claude run
 - [ ] The teaser email link is tagged: `https://debugflow.fortijeff.com/<number>/?campaign=issue<number>&ref=email`.
 - [ ] No em dashes anywhere on the page or in the email.
 
+## Right before Jeff sends
+
+Drafts are written days ahead, so recheck on send day:
+
+- Swap out any event that will have already happened by send time.
+- Check the FortiGuard PSIRT feed and CISA KEV for anything new or revised since the draft (new advisory, KEV listing, new IoCs).
+- Confirm every item has a working source link and a date that matches the source.
+
 ## A note from your SE (top of every issue)
 
 Every issue opens with a short personal note from Jeff, in the panel titled "A note from your SE," signed "Jeff." This is the part Jeff and Claude write together, so never publish a note Jeff hasn't shaped:
@@ -62,7 +70,9 @@ Spotlight backlog, in rough order: FortiAIGate, FortiAnalyzer features people ow
 - No em dashes anywhere. No "leverage," "robust," "seamlessly," "game-changing," "dive into," and no "not X, but Y" framing.
 - No salesy pitch. Not official: no Fortinet logo, no pricing, no roadmap or NDA material, nothing unconfirmed presented as fact. Don't mention AI writing.
 - Product names exactly: FortiGate, FortiManager, FortiAnalyzer, FortiOS, and so on.
-- Don't put Jeff's or John's names on the page unless Jeff asks.
+- Don't put Jeff's or John's names on the page unless Jeff asks. Readers already know Jeff, so never introduce him.
+- The page starts in the visitor's device light/dark setting and remembers their switch choice. Keep it that way unless Jeff says otherwise.
+- The GoatCounter campaign tag is always `issue<number>`, even though issues have titles.
 
 ## Teaser email (goes in the PR body)
 
