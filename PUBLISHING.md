@@ -4,8 +4,8 @@ Instructions for whoever drafts the next issue (usually the scheduled Claude run
 
 ## Schedule
 
-- An issue goes out every other Thursday. Send dates: Jan 7 2027, then every 14 days (Jan 21, Feb 4, Feb 18, ...).
-- The draft is due as a PR by the Monday before the send date, so Jeff has time to review.
+- An issue goes out every other Tuesday. Send dates: Dec 29 2026, then every 14 days (Jan 12, Jan 26, Feb 9, Feb 23, ...).
+- The draft is due as a PR a few days before the send date, so Jeff has time to review, and gets a send-day recheck on the Tuesday.
 - Skip a cycle only if Jeff says so.
 
 ## Steps
