@@ -1,6 +1,6 @@
 # Publishing The Debug Flow
 
-Instructions for whoever drafts the next issue (usually the scheduled Claude run). Jeff reviews and merges. Nothing is published until he merges the PR.
+Instructions for drafting the next issue. Jeff reviews and merges. Nothing is published until he merges the PR.
 
 ## Schedule
 
@@ -34,11 +34,11 @@ Drafts are written days ahead, so recheck on send day:
 
 ## A note from your SE (top of every issue)
 
-Every issue opens with a short personal note from Jeff, in the panel titled "A note from your SE," signed "Jeff." This is the part Jeff and Claude write together, so never publish a note Jeff hasn't shaped:
+Every issue opens with a short personal note from Jeff, in the panel titled "A note from your SE," signed "Jeff." It's Jeff's personal note, so never publish one he hasn't shaped:
 
 - Draft two to four short paragraphs on the issue's biggest theme, or something Jeff saw in the field. Conversational, first person, one point of view.
 - In the PR body, put "SE note: needs Jeff" at the top, and offer two or three other angles he could take.
-- In the run's thread, ask Jeff what's on his mind this cycle and offer the same angles, so he can answer in a sentence or two.
+- Ask Jeff what's on his mind this cycle and offer the same angles, so he can answer in a sentence or two.
 - When Jeff sends his own wording, use it nearly word for word, only tightening and keeping the no-em-dash rule.
 
 ## Sections (same seven stops every issue, after the note)
@@ -68,7 +68,7 @@ Spotlight backlog, in rough order: FortiAIGate, FortiAnalyzer features people ow
 
 - Jeff's voice: peer to peer, short paragraphs, a point of view, light humor. Plain English.
 - No em dashes anywhere. No "leverage," "robust," "seamlessly," "game-changing," "dive into," and no "not X, but Y" framing.
-- No salesy pitch. Not official: no Fortinet logo, no pricing, no roadmap or NDA material, nothing unconfirmed presented as fact. Don't mention AI writing.
+- No salesy pitch. Not official: no Fortinet logo, no pricing, no roadmap or NDA material, nothing unconfirmed presented as fact.
 - Product names exactly: FortiGate, FortiManager, FortiAnalyzer, FortiOS, and so on.
 - Don't put Jeff's or John's names on the page unless Jeff asks. Readers already know Jeff, so never introduce him.
 - The page starts in the visitor's device light/dark setting and remembers their switch choice. Keep it that way unless Jeff says otherwise.
