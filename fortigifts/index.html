@@ -47,6 +47,7 @@ p{margin:0 0 14px;max-width:68ch}
 .rays{position:absolute;left:50%;top:330px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;opacity:0;z-index:1;
   background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--red) 22%,transparent) 0 9deg,transparent 9deg 22deg);
   -webkit-mask:radial-gradient(closest-side,#000 15%,transparent 72%);mask:radial-gradient(closest-side,#000 15%,transparent 72%)}
+.rays{transition:opacity .6s}
 .rays.on{opacity:1;transition:opacity .9s;animation:spin 26s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .scene{position:absolute;left:50%;bottom:34px;width:340px;height:420px;margin-left:-170px;z-index:2;transform-origin:50% 100%}
@@ -62,6 +63,9 @@ p{margin:0 0 14px;max-width:68ch}
 .cbox{left:25px;top:190px;width:290px;height:210px;background:linear-gradient(90deg,#1b1c1e,#2a2c2f 50%,#1b1c1e);border-radius:4px 4px 10px 10px}
 .cbox .stripe{left:0;right:0;top:34px;height:6px;background:var(--red)}
 .cbox .label{left:50%;top:92px;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;border:2px solid var(--red);color:#ff6a5c;font:800 13px/1 "Inter Tight",sans-serif;letter-spacing:.12em;padding:8px 10px;border-radius:4px;position:absolute}
+.cbox{transform-origin:50% 100%}
+.mouth{left:13px;width:314px;bottom:230px;height:0;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);background:radial-gradient(55% 75% at 50% 62%,#fff3d9,#f5a070 24%,#c9432a 48%,#7a1f14 68%,#2a1512 88%),#1b1c1e;box-shadow:inset 0 10px 0 #2a2c2f,inset 0 -6px 0 #2a2c2f}
+.portal{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;background:radial-gradient(70% 85% at 50% 58%,#ef8a5c,#c9432a 30%,#7a1f14 62%,#1a0f0e 95%)}
 .glow{left:25px;top:150px;width:290px;height:80px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,190,.95),rgba(255,180,120,.45) 45%,transparent);opacity:0;filter:blur(2px)}
 .clid{left:12px;top:150px;width:316px;height:52px;background:linear-gradient(90deg,#232427,#36383c 50%,#232427);border-radius:6px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 :root[data-mode=dark] .cbox,:root[data-mode=dark] .clid{box-shadow:0 0 0 1px #45484d,0 10px 30px rgba(0,0,0,.5)}
@@ -86,10 +90,14 @@ p{margin:0 0 14px;max-width:68ch}
 .tag .hole{left:9px;top:25px;width:7px;height:7px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 1px #c8c8c8}
 
 .hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:14px;color:var(--mute);z-index:3;transition:opacity .3s}
-.inside{position:absolute;left:50%;top:40px;transform:translate(-50%,10px);width:min(520px,90%);text-align:center;z-index:3;opacity:0;pointer-events:none;transition:opacity .6s,transform .6s}
-.inside.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.inside{position:absolute;left:50%;top:50%;transform:translate(-50%,-44%);width:min(520px,90%);text-align:center;z-index:5;opacity:0;pointer-events:none;transition:opacity .6s,transform .6s}
+.inside.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
 .inside h2{font:800 clamp(30px,5vw,44px)/1.05 "Inter Tight",sans-serif;margin:0 0 8px;letter-spacing:-.02em}
 .inside p{margin:0 auto 14px;color:var(--soft)}
+.stage.in .inside h2,.stage.in .inside h2 span{color:#fff!important}
+.stage.in .inside p{color:#ffeadf}
+.stage.in .inside h2,.stage.in .inside p{text-shadow:0 2px 14px rgba(40,8,4,.55)}
+.stage.in .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
 .btn{font:600 15px Inter,sans-serif;border:0;border-radius:0 12px 12px 12px;padding:0 18px;min-height:44px;cursor:pointer;background:var(--red);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
@@ -115,7 +123,7 @@ footer p{max-width:90ch}
       <div class="drop" id="drop"><button class="gift" id="gift" type="button" aria-label="Open the gift">
         <span class="shadow"></span>
         <span class="cbox" id="cbox"><span class="stripe"></span><span class="label">HANDLE WITH CARE · FREE</span></span>
-        <span class="glow" id="glow"></span>
+        <span class="mouth" id="mouth"></span><span class="glow" id="glow"></span>
         <span class="clid" id="clid"><span class="stripe"></span></span>
         <span class="pbox" id="pbox"></span>
         <span class="plid" id="plid"></span>
@@ -136,6 +144,7 @@ footer p{max-width:90ch}
         </svg>
       </button></div>
     </div>
+    <div class="portal" id="portal" aria-hidden="true"></div>
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="inside" id="inside" aria-live="polite">
       <h2>Merry Forti<span style="color:var(--red)">Gifts</span>!</h2>
@@ -210,7 +219,7 @@ const wiggle=()=>reduce?null:go(gift,[0,-7,6,-5,4,-2,0].map((d,i)=>({transform:`
 
 async function open(){
   if(state!=='idle')return;state='opening';clearTimeout(timer);hint.style.opacity=0;gift.setAttribute('aria-disabled','true');
-  if(reduce){for(const id of ['bow','tag','ribv','ribh','plid','pbox','clid'])$(id).style.opacity=0;$('glow').style.opacity=1;$('rays').classList.add('on');await wait(200);inside.classList.add('on');state='open';$('again').focus();return}
+  if(reduce){for(const id of ['bow','tag','ribv','ribh','plid','pbox','clid'])$(id).style.opacity=0;$('portal').style.opacity=1;stage.classList.add('in');await wait(200);inside.classList.add('on');state='open';$('again').focus();return}
   await wiggle();await wait(120);await wiggle();
   // bow pops off, tag flutters away, ribbons slide off
   go($('bow'),[{transform:'none'},{transform:'translate(0,10px) scale(1.15,.8)',offset:.2},{transform:'translate(180px,-260px) rotate(200deg) scale(.7)',opacity:0}],{duration:900});
@@ -229,11 +238,24 @@ async function open(){
   $('rays').classList.add('on');
   setTimeout(burst,180);
   await go($('clid'),[{transform:'none'},{transform:'translate(-20px,-230px) rotate(-28deg)',offset:.45},{transform:'translate(-300px,220px) rotate(-120deg)',opacity:0}],{duration:1500,easing:'cubic-bezier(.3,.6,.6,1)'});
-  inside.classList.add('on');state='open';
+  // box tips forward so you can see inside, then we zoom in
+  await wait(200);
+  const tip={duration:950,easing:'cubic-bezier(.5,-0.2,.3,1)'};
+  go($('cbox'),[{transform:'scaleY(1)'},{transform:'scaleY(1.05)',offset:.25},{transform:'scaleY(.55)'}],tip);
+  go($('mouth'),[{height:'0px',bottom:'230px'},{height:'0px',bottom:'240px',offset:.25},{height:'230px',bottom:'136px'}],tip);
+  go($('glow'),[{opacity:1},{opacity:0}],{duration:350});
+  await wait(1100);
+  $('rays').classList.remove('on');
+  const drop=$('drop');drop.style.transformOrigin='170px 170px';
+  go(drop,[{transform:'scale(1)'},{transform:'scale(10)'}],{duration:1400,easing:'cubic-bezier(.65,0,.35,1)'});
+  go($('portal'),[{opacity:0},{opacity:1}],{duration:650,delay:750,easing:'ease-in'});
+  await wait(1350);
+  stage.classList.add('in');inside.classList.add('on');state='open';
 }
 function reset(){
   anims.forEach(a=>a.cancel());anims.length=0;parts=[];
-  for(const id of ['bow','tag','ribv','ribh','plid','pbox','clid','glow'])$(id).style.opacity=$(id).style.boxShadow='';
+  for(const id of ['bow','tag','ribv','ribh','plid','pbox','clid','glow','portal'])$(id).style.opacity=$(id).style.boxShadow='';
+  $('drop').style.transformOrigin='';stage.classList.remove('in');
   $('rays').classList.remove('on');inside.classList.remove('on');gift.removeAttribute('aria-disabled');
   hint.style.opacity=1;state='idle';
   if(!reduce){dropIn();timer=setTimeout(open,3200)}
