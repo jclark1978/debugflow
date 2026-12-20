@@ -75,6 +75,17 @@ p{margin:0 0 14px;max-width:68ch}
 @media(max-width:640px){.ov thead{display:none}.ov tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.ov td{border:0;padding:0}.ov td:nth-child(3){grid-column:1/-1;padding-left:42px;font-size:14.5px}.ov td:nth-child(2){align-self:center}}
 .gift{scroll-margin-top:70px;transition:box-shadow .4s}
 .gift.flash{box-shadow:0 0 0 3px var(--red)}
+.trow{display:flex;align-items:flex-end;gap:10px}
+.tipwrap{position:relative;flex:none;margin-bottom:clamp(6px,1vw,11px)}
+.info{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mute);background:transparent;color:var(--mute);font:italic 700 11px Georgia,"Times New Roman",serif;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.info:hover,.info:focus-visible,.info[aria-expanded=true]{border-color:var(--red);color:var(--redink)}
+.tip{position:absolute;right:0;top:calc(100% + 10px);z-index:6;width:max-content;max-width:min(300px,calc(100vw - 32px));background:var(--ink);color:var(--bg);font-size:14px;line-height:1.5;padding:10px 14px;border-radius:12px 0 12px 12px;box-shadow:0 6px 20px rgba(0,0,0,.2);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.tip:before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.tipwrap:hover .tip,.tipwrap:focus-within .tip,.info[aria-expanded=true]+.tip{opacity:1;visibility:visible;transform:none}
+.replay-link{all:unset;cursor:pointer;color:var(--bg);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.replay-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+@media(min-width:700px){.tip{left:0;right:auto;border-radius:0 12px 12px 12px}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
 .fine{margin-top:26px;background:var(--panel);border-radius:0 20px 20px 20px;padding:clamp(18px,3vw,28px);border-left:6px solid var(--red)}
 .fine h2{font-size:clamp(20px,2.4vw,24px);margin-bottom:10px}
 .fine ul{margin:0;padding-left:20px;color:var(--soft)}
@@ -147,7 +158,7 @@ footer p{max-width:90ch}
 
 <div class="bar wrap"><span>The Debug Flow · <b>Resources</b></span><a href="../">All issues</a></div>
 <header class="wrap hd">
-  <h1>Free Fortinet <span class="fl">trials and tools</span></h1>
+  <div class="trow"><h1>Free Fortinet <span class="fl">trials and tools</span></h1><span class="tipwrap"><button class="info" id="info" type="button" aria-label="Replay the holiday intro" aria-expanded="false" aria-controls="tip">i</button><span class="tip" id="tip">Missed the holiday intro? <button class="replay-link" id="replay" type="button">Replay the animation</button></span></span></div>
   <p class="lede">Permanent VM trials, licenses that come with the FortiGate you already own, and free tools. What you get, what the catch is, and how to turn each one on.</p>
 </header>
 <nav class="tabs" aria-label="Sections"><div class="wrap tabrow"><a href="#overview" data-tab="overview">Overview</a><a href="#forever" data-tab="forever">Free forever</a><a href="#owner" data-tab="owner">With your FortiGate</a><a href="#open" data-tab="open">Free for anyone</a><a href="#trials" data-tab="trials">Short trials</a><a href="#howto" data-tab="howto">Get a free VM</a></div></nav>
@@ -303,6 +314,12 @@ const route=first=>{const h=decodeURIComponent(location.hash.slice(1))||'overvie
   if(el&&el.classList.contains('gift')){const d=el.querySelector('details');if(d)d.open=true;requestAnimationFrame(()=>{el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1400)})}
   else if(!first&&navEl.getBoundingClientRect().top<=1)window.scrollTo({top:navEl.offsetTop,behavior:'instant'})};
 addEventListener('hashchange',()=>route(false));route(true);
+const info=document.getElementById('info'),rep=document.getElementById('replay');
+info.addEventListener('click',e=>{e.stopPropagation();info.setAttribute('aria-expanded',String(info.getAttribute('aria-expanded')!=='true'))});
+document.addEventListener('click',e=>{if(!e.target.closest('.tipwrap'))info.setAttribute('aria-expanded','false')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')info.setAttribute('aria-expanded','false')});
+rep.addEventListener('click',()=>{info.setAttribute('aria-expanded','false');info.blur();window.scrollTo(0,0);if(window.FortinetGift)window.FortinetGift.replay()});
+addEventListener('DOMContentLoaded',()=>{if(!document.getElementById('fortinet-gift-overlay'))document.querySelector('.tipwrap').hidden=true});
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)}));
 }
 </script>
