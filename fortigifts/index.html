@@ -3,375 +3,278 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FortiGifts, a holiday bonus from The Debug Flow</title>
-<meta name="description" content="Free stuff you get just for having a FortiCloud account. Unwrap it.">
-<meta property="og:title" content="FortiGifts, a holiday bonus from The Debug Flow">
-<meta property="og:description" content="Free stuff you get just for having a FortiCloud account. Unwrap it.">
+<title>FortiGifts: free stuff from Fortinet, from The Debug Flow</title>
+<meta name="description" content="Every free Fortinet trial and freebie in one place: permanent VM trials for FortiGate, FortiManager, FortiAnalyzer and FortiClient EMS, free tokens and seats that come with your FortiGate, and how to download and activate them.">
+<meta property="og:title" content="FortiGifts: free stuff from Fortinet">
+<meta property="og:description" content="Permanent VM trials, free tokens and seats you already own, and how to get them.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<!-- ============ PLACEHOLDER SITE STYLES (part 2 replaces this page) ============ -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#111111,#ededed);--soft:light-dark(#464646,#b9b9b9);--mute:light-dark(#646464,#9a9a9a);--panel:light-dark(#f0f0f0,#1d1f21);--line:light-dark(#d6d6d6,#34373a);--red:#da291c;--redink:light-dark(#b81f13,#ff6a5c)}
+/* FortiGifts, part 2: the freebies. Same look as the issues. Jeff's intro animation can sit on top of this page. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#111111,#ededed);--soft:light-dark(#464646,#b9b9b9);--mute:light-dark(#646464,#9a9a9a);--panel:light-dark(#f0f0f0,#1d1f21);--line:light-dark(#d6d6d6,#34373a);--red:#da291c;--redink:light-dark(#b81f13,#ff6a5c);--green:light-dark(#1f7a52,#5fd19f);--blue:light-dark(#2563c4,#6aa5ee);--teal:light-dark(#0f8f96,#2cccd3)}
+:root[data-mode=light]{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#464646;--mute:#646464;--panel:#f0f0f0;--line:#d6d6d6;--redink:#b81f13;--green:#1f7a52;--blue:#2563c4;--teal:#0f8f96}
+:root[data-mode=dark]{color-scheme:dark;--bg:#121314;--ink:#ededed;--soft:#b9b9b9;--mute:#9a9a9a;--panel:#1d1f21;--line:#34373a;--redink:#ff6a5c;--green:#5fd19f;--blue:#6aa5ee;--teal:#2cccd3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;position:relative;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 a{color:var(--redink);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1180px;margin:0 auto}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,52px);padding-inline:max(5vw,16px)}
 .band+.band{border-top:1px solid var(--line)}
-h1{font:800 clamp(40px,7vw,76px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,84px);font-weight:800}
+:root[data-mode=light] h1{color:#000}
 h1 .fl{color:var(--red)}
-.issue{font-weight:600;color:var(--redink);margin-bottom:10px}
-.lede{font-size:19px;color:var(--soft);max-width:60ch}
-.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:8px}
-.ph div{background:var(--panel);border-radius:0 18px 18px 18px;padding:20px;min-height:140px;color:var(--mute)}
-.ph b{display:block;color:var(--ink);font:600 18px "Inter Tight",sans-serif;margin-bottom:6px}
-.replay{font:600 15px Inter,sans-serif;border:0;border-radius:0 12px 12px 12px;padding:0 18px;min-height:44px;cursor:pointer;background:var(--red);color:#fff}
-footer{font-size:14px;color:var(--mute)}
-</style>
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:21px;font-weight:800}
+h4{font:600 13.5px Inter,sans-serif;color:var(--mute);margin:0 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+.issue{font-weight:600;color:var(--redink);margin-bottom:10px;padding-right:90px}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--soft);margin-top:14px;max-width:60ch}
+.mode{position:absolute;top:16px;right:max(16px,2vw);z-index:5;width:76px;height:38px;border-radius:99px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:var(--mute)}
+.mode svg{width:18px;height:18px;position:relative;z-index:1;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mode .moon{fill:currentColor;stroke:none}
+.mode .sun{color:#d48a00}
+.knob{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+:root[data-mode=dark] .knob{transform:translateX(38px)}
+:root[data-mode=dark] .mode .sun{color:var(--mute)}
+:root[data-mode=dark] .mode .moon{color:#f2d06b}
+@media(prefers-reduced-motion:reduce){.knob{transition:none}}
 
-<!-- ================= FORTINET GIFT OVERLAY: styles (scoped) ================= -->
-<style>
-#fortinet-gift-overlay{position:fixed;inset:0;z-index:2147483000;display:block;cursor:pointer;opacity:1;transition:opacity .9s ease;
-  background:radial-gradient(120% 90% at 50% 40%,rgba(38,42,52,.82),rgba(8,10,14,.94));
-  -webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);
-  font:500 15px/1.4 Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
-#fortinet-gift-overlay.fgo-done{opacity:0;pointer-events:none}
-#fortinet-gift-overlay.fgo-gone{display:none}
-#fortinet-gift-overlay canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#fortinet-gift-overlay .fgo-hint{position:absolute;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));text-align:center;letter-spacing:.01em;color:rgba(255,255,255,.82);transition:opacity .4s;pointer-events:none}
-#fortinet-gift-overlay .fgo-hint b{color:#fff}
-#fortinet-gift-overlay .fgo-skip{position:absolute;top:16px;right:16px;font:600 14px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:0 16px;min-height:40px;cursor:pointer}
-#fortinet-gift-overlay .fgo-skip:hover{background:rgba(255,255,255,.18)}
-#fortinet-gift-overlay button:focus-visible{outline:3px solid #6aa5ee;outline-offset:2px}
-#fortinet-gift-overlay.fgo-opening .fgo-hint{opacity:0}
-#fortinet-gift-overlay .fgo-fallback{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:14px;display:none;
-  background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.5)}
-#fortinet-gift-overlay.fgo-nogl .fgo-fallback{display:block}
-#fortinet-gift-overlay .fgo-fallback:before,#fortinet-gift-overlay .fgo-fallback:after{content:"";position:absolute;background:#da291c}
-#fortinet-gift-overlay .fgo-fallback:before{left:86px;top:0;bottom:0;width:28px}
-#fortinet-gift-overlay .fgo-fallback:after{top:86px;left:0;right:0;height:28px}
-@media(prefers-reduced-motion:reduce){#fortinet-gift-overlay{transition:opacity .35s}}
+.fine{margin-top:26px;background:var(--panel);border-radius:0 20px 20px 20px;padding:clamp(18px,3vw,28px);border-left:6px solid var(--red)}
+.fine h2{font-size:clamp(20px,2.4vw,24px);margin-bottom:10px}
+.fine ul{margin:0;padding-left:20px;color:var(--soft)}
+.fine li{margin:4px 0}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:0 12px 12px 12px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.jump a:hover{background:var(--red);color:#fff}
+
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-bottom:20px}
+.sh p{color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:18px}
+.gift{background:var(--panel);border-radius:0 22px 22px 22px;padding:clamp(18px,2.4vw,26px);display:flex;flex-direction:column}
+.gh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.ic{width:56px;height:56px;flex:none}
+.ic.dk{display:none}
+:root[data-mode=dark] .ic.lt{display:none}
+:root[data-mode=dark] .ic.dk{display:block}
+.kind{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:5px;color:#fff;white-space:nowrap}
+.k-forever{background:#1f7a52}
+.k-owner{background:#2563c4}
+.k-open{background:#0f7f86}
+.blurb{color:var(--soft);font-size:16.5px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 22px;margin-bottom:12px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.two ul{list-style:none;padding:0;margin:0;font-size:15px}
+.two li{position:relative;padding-left:22px;margin:5px 0;color:var(--soft)}
+.two li:before{position:absolute;left:0;top:0;font-weight:800}
+.yes li:before{content:"+";color:var(--green)}
+.no li:before{content:"!";color:var(--redink);left:4px}
+details{border-top:1px solid var(--line);padding-top:6px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"";width:8px;height:8px;border-right:2px solid var(--redink);border-bottom:2px solid var(--redink);transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
+details[open] summary:before{transform:rotate(45deg)}
+details ol{margin:4px 0 12px;padding-left:22px;font-size:15px;color:var(--soft)}
+details ol li{margin:5px 0}
+details b{color:var(--ink);font-weight:600}
+.term{position:relative;background:#151617;color:#e8e8e8;border-radius:0 12px 12px 12px;padding:14px 16px;margin-bottom:12px}
+.term pre{margin:0;font:13.5px/1.7 "JetBrains Mono",ui-monospace,Consolas,monospace;overflow-x:auto;padding-right:64px}
+.copy{position:absolute;top:8px;right:8px;font:600 13px Inter,sans-serif;background:#2b2d30;color:#fff;border:0;border-radius:8px;padding:0 12px;min-height:34px;cursor:pointer}
+.links{list-style:none;padding:0;margin:4px 0 0;display:grid}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.links li:last-child a{border-bottom:0}
+.links a span{color:var(--mute);font-weight:400;font-size:13.5px;flex:none;max-width:42%;text-align:right}
+.links a:hover{color:var(--redink)}
+@media(max-width:560px){.links a{flex-direction:column;gap:0}.links a span{max-width:none;text-align:left}}
+
+.trials{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:14px}
+.trial{display:flex;gap:12px;background:var(--panel);border-radius:0 18px 18px 18px;padding:16px}
+.trial .ic{width:44px;height:44px}
+.trial h3{font-size:18px;margin-bottom:4px}
+.trial p{font-size:14.5px;color:var(--soft);margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps>li:before{content:counter(s);width:44px;height:44px;border-radius:0 12px 12px 12px;background:var(--red);color:#fff;font:800 20px "Inter Tight",sans-serif;display:grid;place-items:center}
+.steps h3{font-size:19px;margin:8px 0 6px}
+.steps p{color:var(--soft);margin-bottom:8px}
+.shot{border:2px dashed var(--line);border-radius:0 14px 14px 14px;padding:14px;color:var(--mute);font-size:14px;max-width:560px}
+code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.reply p{font-size:18px}
+footer{font-size:14px;color:var(--mute)}
+footer p{max-width:90ch}
 </style>
 </head>
 <body>
+<button class="mode" id="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/></svg><span class="knob"></span></button>
 
-<!-- ========================= PLACEHOLDER SITE ========================= -->
-<header class="band wrap">
-  <div class="issue">The Debug Flow · Holiday bonus · <a href="../">All issues</a></div>
+<header class="band wrap" style="padding-bottom:20px">
+  <div class="issue">The Debug Flow · Holiday bonus · <a href="../" style="color:inherit">All issues</a></div>
   <h1>Forti<span class="fl">Gifts</span></h1>
-  <p class="lede">Free stuff you get just for having a FortiCloud account. Part two goes here: the list of free trials and goodies.</p>
-  <button class="replay" type="button" onclick="window.FortinetGift&&FortinetGift.replay()">Wrap it back up</button>
+  <p class="lede">Fortinet gives away more than most people realize. Some of it never expires, some of it came with the FortiGate you already own, and all of it is great for a home lab or a proof of concept. Here's what's under the tree, what the catch is, and how to unwrap it.</p>
+  <div class="fine">
+    <h2>The fine print, up front</h2>
+    <ul>
+      <li>You need a free <a href="https://support.fortinet.com">FortiCloud account</a> for almost everything here.</li>
+      <li>Most trials are one per FortiCloud account.</li>
+      <li>Free trials come with no FortiCare (TAC) support and no FortiGuard updates.</li>
+      <li>They're for labs and evaluations, not production. If you want a full-featured eval with support, ask us and we'll set one up.</li>
+    </ul>
+  </div>
+  <nav class="jump" aria-label="Sections"><a href="#forever">Free forever</a><a href="#owner">Free with your FortiGate</a><a href="#open">Free for anyone</a><a href="#trials">15-day trials</a><a href="#howto">How to get a free VM</a></nav>
 </header>
-<main class="band wrap">
-  <div class="ph"><div><b>FortiGate-VM</b>Placeholder card</div><div><b>FortiManager-VM</b>Placeholder card</div><div><b>FortiAnalyzer-VM</b>Placeholder card</div><div><b>FortiClient EMS</b>Placeholder card</div></div>
-</main>
+
+<section class="band wrap" id="forever"><div class="sh"><h2>Free forever</h2><p>Permanent trials. No expiration, just limits.</p></div><div class="grid"><article class="gift" id="fortigate-vm">
+<header class="gh"><img class="ic lt" src="icons/FortiGate.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiGate-white.svg" alt="" width="56" height="56"><div><span class="kind k-forever">Free forever</span><h3>FortiGate-VM</h3></div></header>
+<p class="blurb">A real FortiOS firewall VM for your lab that never expires.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>Full FortiOS on the hypervisor of your choice (VMware ESXi, KVM, Hyper-V and more), plus bring-your-own-license cloud instances</li><li>Up to two VDOMs, so you can practice multi-VDOM setups</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>1 vCPU and 2 GB of RAM, max</li><li>Three interfaces, three firewall policies and three routes</li><li>Low-encryption only (GUI management and FortiManager traffic are the exception)</li><li>No FortiGuard updates and no FortiCare support, one per FortiCloud account</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>Deploy the VM and give its management port internet access.</li><li>GUI: on the <b>FortiGate VM License</b> screen pick <b>Evaluation License</b> and sign in with your FortiCloud email and password.</li><li>Or CLI: set your FortiCloud login, then request the license. The VM reboots.</li></ol>
+<div class="term"><pre>execute vm-license-options account-id &lt;your FortiCloud email&gt;
+execute vm-license-options account-password &lt;password&gt;
+execute vm-license
+get system status   # look for License Status: Valid</pre><button class="copy" type="button" data-copy="execute vm-license-options account-id &lt;your FortiCloud email&gt;
+execute vm-license-options account-password &lt;password&gt;
+execute vm-license
+get system status   # look for License Status: Valid">Copy</button></div>
+</details>
+<ul class="links"><li><a href="https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/441460">Permanent trial mode for FortiGate-VM <span>FortiOS admin guide</span></a></li><li><a href="https://community.fortinet.com/fortigate-3/technical-tip-install-fortigate-vm-on-hyper-v-and-apply-permanent-trial-license-178698">Install FortiGate-VM on Hyper-V and apply the permanent trial <span>Community tip, Aug 2024</span></a></li></ul>
+</article>
+<article class="gift" id="fortimanager-vm">
+<header class="gh"><img class="ic lt" src="icons/FortiManager.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiManager-white.svg" alt="" width="56" height="56"><div><span class="kind k-forever">Free forever</span><h3>FortiManager-VM</h3></div></header>
+<p class="blurb">Central management for a small lab fleet. Great for learning policy packages and templates.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>Manage up to three devices or VDOMs</li><li>Two ADOMs</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>No FortiGuard services and no technical support</li><li>Not for production, one per FortiCloud account</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>Deploy the VM, set up the management port, and make sure it can reach the internet.</li><li>Browse to the FortiManager GUI and click <b>Login with FortiCloud</b>.</li><li>Sign in. The trial license applies and FortiManager restarts.</li><li>Check <b>System Settings &gt; Dashboard &gt; License Information</b>. VM License should say Trial License.</li></ol>
+</details>
+<ul class="links"><li><a href="https://docs.fortinet.com/document/fortimanager/7.0.0/vm-trial-license-guide/131614/licensing">FortiManager VM trial license guide <span>Limits</span></a></li><li><a href="https://docs.fortinet.com/document/fortimanager/6.4.1/vm-trial-license-guide/273638/activating-a-free-trial-of-fortimanager-vm">Activating a free trial of FortiManager VM <span>Step by step</span></a></li></ul>
+</article>
+<article class="gift" id="fortianalyzer-vm">
+<header class="gh"><img class="ic lt" src="icons/FortiAnalyzer.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiAnalyzer-white.svg" alt="" width="56" height="56"><div><span class="kind k-forever">Free forever</span><h3>FortiAnalyzer-VM</h3></div></header>
+<p class="blurb">Logging, reports and FortiView for your lab FortiGates.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>Up to three devices or VDOMs sending logs</li><li>Two ADOMs</li><li>1 GB of logs per day</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>No Fortinet services and no technical support</li><li>Not for production, one per FortiCloud account</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>Deploy the VM, set up the management port, and make sure it can reach the internet.</li><li>Browse to the FortiAnalyzer GUI, choose <b>Free Trial</b>, then <b>Login with FortiCloud</b>.</li><li>Accept the Free Trial License Agreement.</li><li>Check <b>System Settings &gt; Dashboard &gt; License Information</b>. The VM shows a trial license and appears as an asset in your FortiCloud account.</li></ol>
+</details>
+<ul class="links"><li><a href="https://docs.fortinet.com/document/fortianalyzer/7.4.0/vm-trial-license-guide/131614">FortiAnalyzer VM trial license guide <span>Limits</span></a></li><li><a href="https://docs.fortinet.com/document/fortianalyzer/7.0.0/vm-trial-license-guide/273638/activating-a-free-trial-of-fortianalyzer-vm">Activating a free trial of FortiAnalyzer VM <span>Step by step</span></a></li></ul>
+</article>
+<article class="gift" id="forticlient-ems">
+<header class="gh"><img class="ic lt" src="icons/FortiClient-EMS.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiClient-EMS-white.svg" alt="" width="56" height="56"><div><span class="kind k-forever">Free forever</span><h3>FortiClient EMS</h3></div></header>
+<p class="blurb">On-prem endpoint management with ZTNA-level features, for a handful of test machines.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>Three Windows, macOS, Linux, iOS or Android endpoints, plus three Chromebooks</li><li>The same features as the ZTNA license, minus Sandbox Cloud</li><li>No end date</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>Can&#x27;t be upgraded to a paid license later</li><li>One per FortiCloud account, and you can&#x27;t also take the FortiClient Cloud trial</li><li>Not for production, no technical support, and you can&#x27;t build installers from the FortiGuard distribution server</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>Install EMS (the installer comes from FortiCloud).</li><li>In the <b>License Information</b> widget, click <b>Add</b> next to <b>FortiCloud Account</b>.</li><li>Sign in, accept the license agreement, and click <b>Login &amp; Start Trial</b>.</li></ol>
+</details>
+<ul class="links"><li><a href="https://docs.fortinet.com/document/forticlient/latest/ems-administration-guide/883953/free-trial-license">EMS free trial license <span>EMS admin guide</span></a></li><li><a href="https://docs.fortinet.com/document/forticlient/7.0.0/licensing-guide/215063">Licensing EMS by logging in to FortiCloud <span>Step by step</span></a></li></ul>
+</article>
+<article class="gift" id="fortiauthenticator-vm">
+<header class="gh"><img class="ic lt" src="icons/FortiAuthenticator.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiAuthenticator-white.svg" alt="" width="56" height="56"><div><span class="kind k-forever">Free forever</span><h3>FortiAuthenticator-VM</h3></div></header>
+<p class="blurb">RADIUS, LDAP, SAML and MFA plumbing you can poke at. It runs unlicensed, no sign-in needed.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>Runs with no license file and no expiration</li><li>No FortiCloud login required</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>Five users</li><li>Small caps in every section: for example 3 user groups, 4 remote LDAP servers and 1 RADIUS server</li><li>No technical support</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>Deploy the VM. That's it. It runs as an unlicensed VM (serial FAC-VM0000000000) until you upload a license.</li></ol>
+</details>
+<ul class="links"><li><a href="https://docs.fortinet.com/document/fortiauthenticator-private-cloud/6.4.0/kvm-administration-guide/955860">Unlicensed FortiAuthenticator-VM <span>Limits</span></a></li><li><a href="https://community.fortinet.com/customer-service-42/customer-service-tip-free-trial-licenses-available-for-fortinet-products-225800">Free trial licenses for Fortinet products <span>Community, Mar 2026</span></a></li></ul>
+</article></div></section>
+<section class="band wrap" id="owner"><div class="sh"><h2>Free with your FortiGate</h2><p>Already paid for. You just have to claim it.</p></div><div class="grid"><article class="gift" id="fortitoken-mobile">
+<header class="gh"><img class="ic lt" src="icons/FortiToken.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiToken-white.svg" alt="" width="56" height="56"><div><span class="kind k-owner">Free with your FortiGate</span><h3>FortiToken Mobile</h3></div></header>
+<p class="blurb">Two MFA tokens ship free with every FortiGate and FortiAuthenticator. Most people never notice them.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>Two FortiToken Mobile tokens per unit, already on the box</li><li>They don&#x27;t expire</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>An HA pair shares one set of two</li><li>Tokens are tied to that unit and don&#x27;t move to a replacement</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>Look on the <b>FortiTokens</b> page of your FortiGate. The two trial tokens are listed with an FTMTRIAL license.</li><li>Assign one to a user or an admin and activate it in the FortiToken Mobile app.</li></ol>
+</details>
+<ul class="links"><li><a href="https://community.fortinet.com:443/t5/FortiGate/Technical-Tip-Trial-FortiToken-Mobile-in-FortiGate-or/ta-p/193793">Free FortiToken Mobile tokens, including HA <span>Community tip</span></a></li></ul>
+</article>
+<article class="gift" id="fortiidentity-cloud">
+<header class="gh"><img class="ic lt" src="icons/FortiIdentity-Cloud.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiIdentity-Cloud-white.svg" alt="" width="56" height="56"><div><span class="kind k-owner">Free with your FortiGate</span><h3>FortiIdentity Cloud</h3></div></header>
+<p class="blurb">Cloud MFA and identity, with free users for every supported FortiGate or FortiAuthenticator.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>Three free users (3 realms, 2 user sources) with any active FortiCare contract, such as a FortiGate</li><li>Through the FortiGate Cloud portal: three free users per FortiGate, up to 48 users</li><li>No contract yet? A 30-day trial instead</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>No SMS credits on the basic free tier</li><li>Free users go away when you add a paid FortiIdentity Cloud license</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>Sign in to FortiIdentity Cloud with your FortiCloud account. The free quota shows up when a device with support is registered to that account.</li></ol>
+</details>
+<ul class="links"><li><a href="https://docs.fortinet.com/document/fortiidentity-cloud/26.2.0/admin-guide/394078">FortiIdentity Cloud free licenses <span>Admin guide</span></a></li></ul>
+</article>
+<article class="gift" id="forticlient-cloud">
+<header class="gh"><img class="ic lt" src="icons/FortiClient-Cloud.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiClient-Cloud-white.svg" alt="" width="56" height="56"><div><span class="kind k-owner">Free with your FortiGate</span><h3>FortiClient Cloud</h3></div></header>
+<p class="blurb">Cloud-hosted EMS seats that come with your FortiGates.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>Three endpoint seats for each registered FortiGate with an active FortiCare contract</li><li>No upper limit on how many FortiGates count</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>You get this or the on-prem EMS trial on one FortiCloud account, not both</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>Register your FortiGates to your FortiCloud account, then activate FortiClient Cloud from FortiCloud.</li></ol>
+</details>
+<ul class="links"><li><a href="https://community.fortinet.com/customer-service-42/customer-service-tip-free-trial-licenses-available-for-fortinet-products-225800">Free trial licenses for Fortinet products <span>Community, Mar 2026</span></a></li></ul>
+</article>
+<article class="gift" id="forticonverter">
+<header class="gh"><img class="ic lt" src="icons/FortiConverter.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiConverter-white.svg" alt="" width="56" height="56"><div><span class="kind k-owner">Free with your FortiGate</span><h3>FortiConverter (FortiGate to FortiGate)</h3></div></header>
+<p class="blurb">Moving to a new FortiGate? Fortinet will convert the old config for free.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>A free opt-in FortiConverter license for the new (target) FortiGate</li><li>Your existing config translated to the new model and FortiOS version</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>FortiGate-to-FortiGate migrations only. Other vendors are a paid service</li><li>The target FortiGate must be registered to your account and not already licensed</li><li>You have to agree to Fortinet&#x27;s data use policy, which includes AI training</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>In FortiGate Cloud, open <b>FortiConverter &gt; Tickets</b> and click <b>Get free license</b>.</li><li>Pick the target FortiGate's serial number and accept the terms.</li><li>Finish the Create Ticket wizard: upload the old config and pick the target FortiOS version.</li></ol>
+</details>
+<ul class="links"><li><a href="https://docs.fortinet.com/document/fortigate-cloud/26.2.0/administration-guide/237001">Creating tickets for FortiGate configuration migration <span>FortiGate Cloud guide</span></a></li></ul>
+</article></div></section>
+<section class="band wrap" id="open"><div class="sh"><h2>Free for anyone</h2><p>No account gymnastics required.</p></div><div class="grid"><article class="gift" id="forticlient-vpn">
+<header class="gh"><img class="ic lt" src="icons/FortiClient.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiClient-white.svg" alt="" width="56" height="56"><div><span class="kind k-open">Free for anyone</span><h3>FortiClient VPN</h3></div></header>
+<p class="blurb">The free VPN-only client. Your remote users are probably running it already.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>IPsec and SSL VPN to your FortiGate</li><li>User and certificate authentication, plus MFA with FortiToken</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>VPN only: no ZTNA, no EMS management, no AV or web filter</li><li>No 24x7 support</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>Download FortiClient VPN for Windows, macOS or Linux from Fortinet's product downloads page.</li></ol>
+</details>
+<ul class="links"><li><a href="https://www.fortinet.com/support/product-downloads">Product downloads <span>fortinet.com</span></a></li><li><a href="https://docs.fortinet.com/document/forticlient/7.2.2/administration-guide/269675">Free vs licensed FortiClient features <span>Feature chart</span></a></li></ul>
+</article>
+<article class="gift" id="training">
+<header class="gh"><img class="ic lt" src="icons/Education-Higher-Ed.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/Education-Higher-Ed-white.svg" alt="" width="56" height="56"><div><span class="kind k-open">Free for anyone</span><h3>Fortinet self-paced training</h3></div></header>
+<p class="blurb">Free self-paced courses from the Fortinet Training Institute.</p>
+<div class="two"><div><h4>What you get</h4><ul class="yes"><li>Self-paced courses on secure networking, SASE, cloud security and security operations</li><li>Hours count toward ISC2 CPE credits</li></ul></div>
+<div><h4>The catch</h4><ul class="no"><li>Hands-on on-demand labs are paid</li></ul></div></div>
+<details><summary>How to turn it on</summary><ol><li>Create a free account on the Fortinet Training Institute and enroll in any self-paced course.</li></ol>
+</details>
+<ul class="links"><li><a href="https://www.fortinet.com/training/cybersecurity-professionals.html">Training for cybersecurity professionals <span>fortinet.com</span></a></li><li><a href="https://helpdesk.training.fortinet.com/support/solutions/articles/73000524102-how-do-i-register-for-the-free-online-self-paced-training-">How to register for the free self-paced training <span>Training help desk</span></a></li></ul>
+</article></div></section>
+<section class="band wrap" id="trials"><div class="sh"><h2>15-day trials</h2><p>Not forever, but long enough for a proper test drive.</p></div>
+<div class="trials"><div class="trial"><img class="ic lt" src="icons/FortiWeb.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiWeb-white.svg" alt="" width="56" height="56"><div><h3>FortiWeb-VM</h3><p>15 days, fully featured. No HA, FortiGuard or support.</p></div></div><div class="trial"><img class="ic lt" src="icons/FortiMail.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiMail-white.svg" alt="" width="56" height="56"><div><h3>FortiMail-VM</h3><p>15 days, fully featured. No antispam or AV updates, no FortiGuard antispam lookups, no support.</p></div></div><div class="trial"><img class="ic lt" src="icons/FortiADC.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiADC-white.svg" alt="" width="56" height="56"><div><h3>FortiADC-VM</h3><p>15 days, fully featured. No HA, FortiGuard or support.</p></div></div><div class="trial"><img class="ic lt" src="icons/FortiNAC.svg" alt="" width="56" height="56"><img class="ic dk" src="icons/FortiNAC-white.svg" alt="" width="56" height="56"><div><h3>FortiNAC-F VM</h3><p>No self-serve trial. Evaluation keys come from your Fortinet account team, so ask us.</p></div></div></div>
+<ul class="links" style="max-width:620px"><li><a href="https://community.fortinet.com/customer-service-42/customer-service-tip-free-trial-licenses-available-for-fortinet-products-225800">Free trial licenses available for Fortinet products <span>Community, Mar 2026</span></a></li></ul></section>
+
+<section class="band wrap" id="howto">
+  <div class="sh"><h2>How to get a free VM</h2><p>Same five steps for FortiGate, FortiManager and FortiAnalyzer.</p></div>
+  <ol class="steps">
+    <li><div><h3>Make a FortiCloud account</h3><p>Sign up at <a href="https://support.fortinet.com">support.fortinet.com</a>. It's free, and it's the account every trial license gets tied to.</p></div></li>
+    <li><div><h3>Download the VM image</h3><p>In the FortiCloud support portal, open <b>Support &gt; VM Images</b> (newer portals call it <b>Downloads &gt; VM Images</b>). Pick the product, then your platform (VMware ESXi, KVM, Hyper-V and so on). Grab the deployment package, not the <code>.out</code> upgrade file. On your own hypervisor, use the general build, not a cloud-specific one.</p>
+      <div class="shot">Screenshot of the VM Images page goes here.</div></div></li>
+    <li><div><h3>Deploy it</h3><p>Import it into your hypervisor and connect the management port to a network with internet access. The VM has to reach FortiCloud to activate.</p></div></li>
+    <li><div><h3>Activate the free license</h3><p>Use the steps on each product's card above. FortiGate uses <b>Evaluation License</b>, and FortiManager and FortiAnalyzer use <b>Login with FortiCloud</b>.</p></div></li>
+    <li><div><h3>Check it took</h3><p>On FortiGate, <code>get system status</code> should say <b>License Status: Valid</b>. On FortiManager and FortiAnalyzer, look at <b>System Settings &gt; Dashboard &gt; License Information</b>.</p></div></li>
+  </ol>
+  <ul class="links" style="max-width:720px;margin-top:18px">
+    <li><a href="https://community.fortinet.com/fortigate-3/technical-tip-download-firmware-for-fortigate-vm-92238">Download firmware for FortiGate-VM <span>Community tip</span></a></li>
+    <li><a href="https://docs.fortinet.com/document/forticloud/24.4.0/forticare/575269">VM Images in the FortiCloud portal <span>FortiCloud docs</span></a></li>
+    <li><a href="https://community.fortinet.com/fortigate-3/technical-tip-install-fortigate-vm-on-hyper-v-and-apply-permanent-trial-license-178698">Full walkthrough: FortiGate-VM on Hyper-V <span>Community tip, Aug 2024</span></a></li>
+  </ul>
+</section>
+
+<section class="band wrap reply">
+  <h2 style="margin-bottom:12px">Your turn</h2>
+  <p>Spinning one of these up over the break? Hit reply and tell me what you're building. If you get stuck activating a license, or you want a real evaluation with support behind it, I'm happy to help.</p>
+  <p style="color:var(--mute);font-size:15px">Checked against Fortinet's public docs on December 20, 2026. Trial terms change, so trust the linked docs over this page.</p>
+</section>
+
 <footer class="band wrap">
-  <p><b>The Debug Flow</b> is a personal note from your Fortinet account team. It isn't an official Fortinet publication. Fortinet and FortiCloud are trademarks of Fortinet, Inc.</p>
+  <p><b>The Debug Flow</b> is a personal note from your Fortinet account team. It isn't an official Fortinet publication. Fortinet, FortiGate, FortiCloud and the other product names are trademarks of Fortinet, Inc. Trial terms come from Fortinet's public docs and can change; check them before you rely on them.</p>
 </footer>
 
-<!-- ============ FORTINET GIFT OVERLAY: markup (drop in before </body>) ============
-     Options: set window.FORTINET_GIFT_OPTIONS = { autoOpen: false, autoOpenDelay: 2500 } before this block,
-     or data-auto-open="true" / data-auto-open-delay="2500" on the wrapper.
-     API: FortinetGift.open(), FortinetGift.replay(), FortinetGift.skip()                                 -->
-<div id="fortinet-gift-overlay" data-auto-open="false" data-auto-open-delay="2500" role="dialog" aria-modal="true" aria-label="A wrapped holiday present. Click to open it.">
-  <div class="fgo-fallback" aria-hidden="true"></div>
-  <div class="fgo-hint"><b>Click the present</b> to unwrap it</div>
-  <button class="fgo-skip" type="button">Skip</button>
-</div>
 <script>
-/* Safety net: works even if WebGL or the CDN fails. Esc or Skip always gets you to the page. */
-(function(){
-  var o=document.getElementById('fortinet-gift-overlay');if(!o)return;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function hide(){o.classList.add('fgo-done');setTimeout(function(){if(o.classList.contains('fgo-done'))o.classList.add('fgo-gone')},1000)}
-  window.__fgoHide=hide;
-  o.querySelector('.fgo-skip').addEventListener('click',function(e){e.stopPropagation();window.FortinetGift?FortinetGift.skip():hide()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!o.classList.contains('fgo-gone'))(window.FortinetGift?FortinetGift.skip():hide())});
-  window.__fgoFallback=function(){o.classList.add('fgo-nogl');o.addEventListener('click',hide)};
-  setTimeout(function(){if(!window.FortinetGift)window.__fgoFallback()},6000);
-  o.querySelector('.fgo-skip').focus({preventScroll:true});
-})();
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-
-const root=document.getElementById('fortinet-gift-overlay');
-const OPT=Object.assign({autoOpen:root.dataset.autoOpen==='true',autoOpenDelay:+root.dataset.autoOpenDelay||2500},window.FORTINET_GIFT_OPTIONS||{});
-const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RED='#da291c';
-
-/* ---------- official Fortinet art (from the Fortinet icon library) ---------- */
-const WORD_TEXT='m325.61,64.73v-11.41h13.02v53.32h-13.02v-41.91Zm-57.44-11.41h50.29v11.45h-23.57v41.87h-13.02v-41.87h-13.71v-11.45Zm259.38,0v11.45h-23.57v41.87h-13.02v-41.87h-13.71v-11.45h50.29Zm-474.23,0h56.39v11.45h-43.37v11.4h36.99v11.45h-36.99v19.01h-13.02v-53.32Zm364.3,0h52.49v11.45h-39.47v9.48h32.39v11.45h-32.39v9.48h40.18v11.45h-53.2v-53.32Zm-10.06,15.07v38.25h-13.02v-38.25c0-2-1.62-3.61-3.61-3.61h-29.22s0,41.86,0,41.86h-13.02v-53.32h43.8c8.32,0,15.07,6.75,15.07,15.07Zm-159.43-15.07h-44.52s0,53.32,0,53.32h13.02v-19.03h29.3c1.57.05,2.83,1.34,2.83,2.93v16.11h13.02v-16.25c0-2.85-1.56-5.33-3.88-6.64,2.82-2.62,4.59-6.36,4.59-10.51v-5.56c0-7.93-6.43-14.35-14.35-14.35Zm1.34,19.89c0,1.63-1.32,2.95-2.95,2.95h-29.89v-11.39l29.89-.03c1.63,0,2.95,1.32,2.95,2.95v5.54Z';
-const WORD_GRID='m193.56,73.07v13.84h-21.53v-13.84h21.53Zm-48.96,33.58h0s21.53,0,21.53,0h0v-13.84h-21.53v13.83Zm48.95-41.73c0-6.4-5.19-11.6-11.6-11.6h-9.93v13.84h21.52v-2.24Zm-48.95-11.59v13.84h21.53v-13.84h0s-21.53,0-21.53,0h0Zm-27.43,19.74h0v13.84h21.53v-13.84h-21.53Zm54.86,33.58h9.93c6.4,0,11.6-5.19,11.6-11.6v-2.24h-21.52v13.84Zm-54.86-11.6c0,6.4,5.19,11.6,11.6,11.6h9.93s0-13.83,0-13.83h-21.53v2.24Zm0-30.13v2.24h21.53v-13.84h-9.93c-6.4,0-11.6,5.19-11.6,11.6Z';
-const MARK='M129.7,73.1v13.8h0h-21.5V73.1l0,0H129.7L129.7,73.1L129.7,73.1z M80.8,106.6L80.8,106.6l21.5,0v0V92.8H80.8 V106.6z M129.7,64.9c0-6.4-5.2-11.6-11.6-11.6l-9.9,0v13.8h21.5V64.9z M80.8,53.3v13.8l0,0h21.5l0,0V53.3v0L80.8,53.3L80.8,53.3z M53.3,73.1L53.3,73.1v13.8l0,0h21.5V73.1l0,0H53.3L53.3,73.1z M108.2,106.6l9.9,0c6.4,0,11.6-5.2,11.6-11.6v-2.2h-21.5V106.6z M53.3,95c0,6.4,5.2,11.6,11.6,11.6l9.9,0V92.8H53.3V95z M53.3,64.9v2.2h21.5V53.3l-9.9,0C58.5,53.3,53.3,58.5,53.3,64.9z';
-const svgImg=(svg)=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
-const wordSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="53 53 475 54" width="1900" height="216"><path fill="#111" d="${WORD_TEXT}"/><path fill="${RED}" d="${WORD_GRID}"/></svg>`;
-const markSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="53 53 77 54" width="616" height="432"><path fill="${RED}" d="${MARK}"/></svg>`;
-
-/* ---------- renderer, scene, camera ---------- */
-let renderer;
-try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){window.__fgoFallback&&window.__fgoFallback();throw e}
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-root.prepend(renderer.domElement);
-
-const scene=new THREE.Scene();
-const pmrem=new THREE.PMREMGenerator(renderer);
-scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
-scene.environmentIntensity=0.55;
-
-const camera=new THREE.PerspectiveCamera(34,1,0.05,100);
-const CAM0=new THREE.Vector3(0,4.3,7.4),LOOK0=new THREE.Vector3(0,0.75,0);
-
-const key=new THREE.DirectionalLight(0xfff4e6,2.6);key.position.set(3.5,7,4.5);key.castShadow=true;
-key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;key.shadow.bias=-0.0004;key.shadow.normalBias=0.02;
-Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});
-scene.add(key);
-const rim=new THREE.DirectionalLight(0xbfd4ff,1.1);rim.position.set(-5,3,-4);scene.add(rim);
-scene.add(new THREE.HemisphereLight(0xffffff,0x30343c,0.35));
-
-/* floor that only shows shadows */
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.38}));
-floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-
-/* ---------- wrapping paper texture ---------- */
-const [wordImg,markImg]=await Promise.all([svgImg(wordSVG),svgImg(markSVG)]);
-function paperCanvas(){
-  const S=1024,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
-  g.fillStyle='#fbfbfa';g.fillRect(0,0,S,S);
-  // fine satin stripes
-  g.save();g.translate(S/2,S/2);g.rotate(-Math.PI/4);g.fillStyle='rgba(0,0,0,.028)';
-  for(let x=-S;x<S;x+=48)g.fillRect(x,-S,18,2*S);g.restore();
-  const word=(x,y,w)=>g.drawImage(wordImg,x,y,w,w*216/1900);
-  const mark=(x,y,w)=>g.drawImage(markImg,x,y,w,w*432/616);
-  word(70,90,430);word(560,600,430);word(-450,600,430);
-  mark(640,120,150);mark(150,640,150);mark(-210,-250,150);
-  // snowflakes in Fortinet silver
-  const flake=(x,y,r)=>{g.save();g.translate(x,y);g.strokeStyle='#a2b2c8';g.lineWidth=r*.16;g.lineCap='round';
-    for(let k=0;k<6;k++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-r);g.moveTo(-r*.32,-r*.68);g.lineTo(0,-r*.45);g.lineTo(r*.32,-r*.68);g.stroke()}g.restore()};
-  [[380,330,34],[880,380,26],[90,420,22],[420,860,30],[930,920,20],[280,560,16],[760,820,16],[960,90,18]].forEach(a=>flake(...a));
-  // seamless wrap for the shapes crossing the edges
-  const d=g.getImageData(0,0,S,S);return {c,g,d};
+{
+const root=document.documentElement,btn=document.getElementById('mode');
+const setMode=m=>{root.dataset.mode=m;root.style.colorScheme=m;document.body.style.colorScheme=m;btn.setAttribute('aria-checked',String(m==='dark'))};
+let saved=null;try{saved=localStorage.getItem('tdf-theme')}catch(e){}
+setMode(saved||root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+btn.addEventListener('click',()=>{const m=root.dataset.mode==='dark'?'light':'dark';setMode(m);try{localStorage.setItem('tdf-theme',m)}catch(e){}});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)}));
 }
-function makePaper(){
-  const {c}=paperCanvas();
-  // stamp a second copy shifted so the edge-crossing pieces tile cleanly
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;
-  t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;
-}
-const paperTex=makePaper();
-const TILE=1.45; // world units per pattern tile
-const texFor=(w,h,ox=0,oy=0)=>{const t=paperTex.clone();t.needsUpdate=true;t.repeat.set(w/TILE,h/TILE);t.offset.set(ox,oy);return t};
-
-/* subtle paper relief */
-const bump=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const im=g.createImageData(256,256);
-  for(let i=0;i<im.data.length;i+=4){const v=118+Math.random()*20;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);
-  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,6);return t})();
-
-const paperMat=(map)=>new THREE.MeshPhysicalMaterial({map,roughness:.42,metalness:0,clearcoat:.35,clearcoatRoughness:.35,bumpMap:bump,bumpScale:.12,side:THREE.FrontSide});
-const innerMat=new THREE.MeshStandardMaterial({color:0xe9e3d8,roughness:.85,side:THREE.FrontSide,bumpMap:bump,bumpScale:.4});
-const satin=new THREE.MeshPhysicalMaterial({color:0xc41e16,roughness:.36,metalness:0,sheen:.6,sheenColor:new THREE.Color(0xff6a58),sheenRoughness:.3,clearcoat:.5,clearcoatRoughness:.2,side:THREE.DoubleSide});
-const satinFront=satin.clone();satinFront.side=THREE.FrontSide;
-const satinBack=satin.clone();satinBack.side=THREE.BackSide;satinBack.color.set(0x7d120c);satinBack.sheen=.3;  // shaded hollow inside each loop
-const satinDark=satinFront.clone();satinDark.color.set(0xb01b13);
-const duo=(geo,front=satinFront)=>{const g=new THREE.Group();for(const m of [front,satinBack]){const x=new THREE.Mesh(geo,m);x.castShadow=x.receiveShadow=true;g.add(x)}return g};
-
-/* ---------- the box: origami panels on hinges ---------- */
-const W=2.1,H=1.45,T=.012;           // width/depth, height, paper offset
-const gift=new THREE.Group();scene.add(gift);
-const two=(geo,outer,inner,pos)=>{ // two-sided paper panel: outer faces +z, inner faces -z
-  const g=new THREE.Group();
-  const a=new THREE.Mesh(geo,outer);a.castShadow=a.receiveShadow=true;
-  const b=new THREE.Mesh(geo,inner);b.rotation.y=Math.PI;b.position.z=-T;b.receiveShadow=true;b.castShadow=true;
-  g.add(a,b);if(pos)g.position.copy(pos);return g};
-
-// bottom
-const msgC=document.createElement('canvas');msgC.width=msgC.height=1024;{const g=msgC.getContext('2d');
-  g.fillStyle='#ece6dc';g.fillRect(0,0,1024,1024);
-  g.drawImage(markImg,412,250,200,200*432/616);
-  g.fillStyle='#111';g.textAlign='center';g.font='800 112px "Inter Tight", Inter, Segoe UI, Arial, sans-serif';g.fillText('Happy',512,530);g.fillText('holidays',512,640);
-  g.fillStyle='#b81f13';g.font='600 44px Inter, Segoe UI, Arial, sans-serif';g.fillText('from The Debug Flow',512,740)}
-const msgTex=new THREE.CanvasTexture(msgC);msgTex.colorSpace=THREE.SRGBColorSpace;msgTex.anisotropy=8;
-const bottom=two(new THREE.PlaneGeometry(W,W),new THREE.MeshStandardMaterial({map:msgTex,roughness:.85}),innerMat);bottom.rotation.x=-Math.PI/2;bottom.position.y=.002;gift.add(bottom);
-
-const sides=[],flaps=[];
-const triGeo=(()=>{const s=new THREE.Shape();s.moveTo(-W/2,0);s.lineTo(W/2,0);s.lineTo(0,W/2);s.closePath();return new THREE.ShapeGeometry(s)})();
-[0,Math.PI/2,Math.PI,-Math.PI/2].forEach((ang,i)=>{
-  const pivot=new THREE.Group();pivot.rotation.y=ang;
-  pivot.position.set(Math.sin(ang)*W/2,0,Math.cos(ang)*W/2);gift.add(pivot);
-  const hinge=new THREE.Group();pivot.add(hinge);           // rotation.x: 0 standing, +PI/2 laid flat outward
-  const wall=two(new THREE.PlaneGeometry(W,H),paperMat(texFor(W,H,i*.37,0)),innerMat,new THREE.Vector3(0,H/2,0));
-  hinge.add(wall);
-  const fh=new THREE.Group();fh.position.y=H;hinge.add(fh);  // flap hinge on the top edge
-  const tex=paperTex.clone();tex.needsUpdate=true;tex.repeat.set(1/TILE,1/TILE);tex.offset.set(i*.21,.4);
-  const flap=two(triGeo,paperMat(tex),innerMat);
-  flap.position.y=0;fh.add(flap);
-  const lift=[.0,.006,.012,.018][i];                         // layered so the folds overlap like real paper
-  fh.userData.closed=-Math.PI/2;fh.rotation.x=fh.userData.closed;fh.position.z=0;
-  flap.position.z=lift*0;flap.children[0].position.z=lift;flap.children[1].position.z=-T+lift;
-  sides.push(hinge);flaps.push(fh);
-});
-
-/* ---------- ribbon bands ---------- */
-const RW=.34,RT=.018;
-const bands=[];
-[[1,0],[0,1]].forEach(([ax,az],k)=>{
-  const g=new THREE.Group();const y=H+.028+k*.006;
-  const top=new THREE.Mesh(new THREE.BoxGeometry(ax?W+RT*2:RW,RT,az?W+RT*2:RW),satin);top.position.y=y;top.castShadow=top.receiveShadow=true;g.add(top);
-  for(const s of [-1,1]){const side=new THREE.Mesh(new THREE.BoxGeometry(ax?RT:RW,H+.03,az?RT:RW),satin);
-    side.position.set(ax?s*(W/2+RT/2+.004):0,H/2+.01,az?s*(W/2+RT/2+.004):0);side.castShadow=side.receiveShadow=true;g.add(side)}
-  gift.add(g);bands.push(g);
-});
-
-/* ---------- 3D satin bow ---------- */
-function strip(points,width,{closed=false,cup=.25,taper=t=>1,side=null,notch=0,segs=90}={}){
-  const curve=new THREE.CatmullRomCurve3(points,closed,'catmullrom',.5);
-  const across=7,pos=[],idx=[],uv=[];
-  const P=new THREE.Vector3(),Tn=new THREE.Vector3(),B=new THREE.Vector3(),N=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
-  for(let i=0;i<=segs;i++){
-    const t=i/segs;curve.getPointAt(t,P);curve.getTangentAt(t,Tn);
-    if(side)B.copy(side);else B.set(0,0,1);
-    B.addScaledVector(Tn,-B.dot(Tn)).normalize();N.crossVectors(Tn,B).normalize();
-    const w=width*taper(t);
-    for(let j=0;j<across;j++){
-      const s=j/(across-1)*2-1;               // -1..1 across the ribbon
-      const c=(1-s*s)*cup*w*.5;               // cupped cross-section like real satin
-      let q=P.clone().addScaledVector(B,s*w/2).addScaledVector(N,c);
-      if(notch&&i===segs)q.addScaledVector(Tn,-notch*(1-Math.abs(s)));  // V-notched end
-      pos.push(q.x,q.y,q.z);uv.push(j/(across-1),t);
-    }
-  }
-  for(let i=0;i<segs;i++)for(let j=0;j<across-1;j++){const a=i*across+j,b=a+across;idx.push(a,b,a+1,b,b+1,a+1)}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-  g.setIndex(idx);g.computeVertexNormals();return g;
-}
-const bow=new THREE.Group();
-const loopPts=[[0,.02,0],[.14,.2,0],[.36,.42,0],[.62,.48,0],[.82,.34,0],[.84,.14,0],[.64,.02,0],[.3,-.01,0],[.02,.03,0]].map(p=>new THREE.Vector3(...p));
-const loopGeo=strip(loopPts,.3,{taper:t=>.38+.62*Math.sin(Math.PI*t),cup:.42,segs:120});
-const rings=[{n:6,s:1,tilt:.1,off:0,y:0},{n:5,s:.8,tilt:.6,off:.35,y:.04},{n:3,s:.6,tilt:1.05,off:.9,y:.09}];
-rings.forEach((r,ri)=>{for(let k=0;k<r.n;k++){
-  const holder=new THREE.Group();holder.rotation.y=r.off+k*Math.PI*2/r.n+(Math.sin(k*7.3+ri)*.12);holder.position.y=r.y;
-  const m=duo(loopGeo,ri%2?satinDark:satinFront);m.scale.setScalar(r.s*(1+Math.sin(k*3.1+ri)*.05));
-  m.rotation.z=r.tilt+Math.sin(k*5.7)*.08;m.rotation.x=Math.sin(k*2.3+ri)*.18;  // each loop arched up, slightly twisted
-  holder.add(m);bow.add(holder)}});
-// knot
-const knot=new THREE.Mesh(new THREE.SphereGeometry(.2,40,28),satin);knot.scale.set(1,.72,1);knot.position.y=.12;knot.castShadow=true;bow.add(knot);
-// medallion with the Fortinet 8-block mark
-const medC=document.createElement('canvas');medC.width=medC.height=512;{const g=medC.getContext('2d');g.fillStyle='#fff';g.beginPath();g.arc(256,256,256,0,7);g.fill();g.drawImage(markImg,96,148,320,320*432/616)}
-const medTex=new THREE.CanvasTexture(medC);medTex.colorSpace=THREE.SRGBColorSpace;medTex.anisotropy=8;
-const metal=new THREE.MeshPhysicalMaterial({color:0xdfe3e8,metalness:1,roughness:.25});
-const med=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.025,48),[metal,new THREE.MeshPhysicalMaterial({map:medTex,roughness:.3,clearcoat:1,clearcoatRoughness:.1}),metal]);
-med.position.y=.255;med.rotation.x=.28;med.castShadow=true;bow.add(med);
-// tails draped across the lid and over the edge, V-notched
-const tail=(dir,len)=>{const d=new THREE.Vector3(Math.cos(dir),0,Math.sin(dir));const top=0;
-  const ex=W/2/Math.max(Math.abs(d.x),Math.abs(d.z));
-  const pts=[[0,.04],[ex*.35,.03],[ex*.75,.012],[ex*.97,-.01],[ex+.035,-.09],[ex+.05,-len]].map(([r,y])=>d.clone().multiplyScalar(r).setY(y));
-  const sideV=new THREE.Vector3().crossVectors(d,new THREE.Vector3(0,1,0)).normalize();
-  return duo(strip(pts,.28,{side:sideV,cup:.18,notch:.13,segs:80,taper:t=>1-.08*t}))};
-bow.add(tail(.42,.55),tail(.42+Math.PI*0.93,.42));
-bow.position.y=H+.045;gift.add(bow);
-
-/* ---------- gift tag ---------- */
-const tagC=document.createElement('canvas');tagC.width=512;tagC.height=300;{const g=tagC.getContext('2d');
-  g.fillStyle='#fff';g.beginPath();g.moveTo(70,0);g.lineTo(512,0);g.lineTo(512,300);g.lineTo(70,300);g.lineTo(0,150);g.closePath();g.fill();
-  g.fillStyle='#f0f0f0';g.beginPath();g.arc(52,150,16,0,7);g.fill();
-  g.drawImage(wordImg,120,40,350,350*216/1900);
-  g.fillStyle='#111';g.font='700 46px Inter, Segoe UI, Arial, sans-serif';g.fillText('To: You',120,178);
-  g.fillStyle='#da291c';g.fillText('From: FortiCloud',120,248)}
-const tagTex=new THREE.CanvasTexture(tagC);tagTex.colorSpace=THREE.SRGBColorSpace;tagTex.anisotropy=8;
-const tag=new THREE.Mesh(new THREE.PlaneGeometry(.78,.46),new THREE.MeshStandardMaterial({map:tagTex,transparent:true,alphaTest:.5,roughness:.6,side:THREE.DoubleSide}));
-tag.castShadow=true;tag.position.set(.5,H+.075,.66);tag.rotation.set(-Math.PI/2+.12,0,-.5);bow.add(tag);tag.position.y-=bow.position.y;
-
-/* ---------- snow ---------- */
-const snowN=500,sp=new Float32Array(snowN*3);for(let i=0;i<snowN;i++){sp[i*3]=(Math.random()-.5)*16;sp[i*3+1]=Math.random()*9;sp[i*3+2]=(Math.random()-.5)*12}
-const snowG=new THREE.BufferGeometry();snowG.setAttribute('position',new THREE.BufferAttribute(sp,3));
-const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
-const snow=new THREE.Points(snowG,new THREE.PointsMaterial({size:.06,map:dot,transparent:true,depthWrite:false,opacity:.8}));scene.add(snow);
-
-/* ---------- state + animation ---------- */
-const ease={inOut:t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,out:t=>1-(1-t)**3,in:t=>t*t*t,back:t=>{const c=1.5;return 1+(c+1)*(t-1)**3+c*(t-1)**2}};
-const clamp=t=>Math.min(1,Math.max(0,t));
-const seg=(time,a,b,e=ease.inOut)=>e(clamp((time-a)/(b-a)));
-let state='idle',t0=0,rot0=0,idleT=0,autoTimer=null;
-const pointer={x:0,y:0};
-root.addEventListener('pointermove',e=>{pointer.x=e.clientX/innerWidth*2-1;pointer.y=e.clientY/innerHeight*2-1});
-
-function pose(time){ // time in seconds since open() (or 0 for closed)
-  // 1. ribbon and bow lift away (0 - 1.5)
-  const b=seg(time,0,1.3,ease.in);
-  bow.position.set(b*.6,H+.045+b*4.2,-b*.8);bow.rotation.set(-b*.9,b*2.2,b*.5);
-  const r1=seg(time,.15,1.15,ease.inOut),r2=seg(time,.3,1.3,ease.inOut);
-  bands[0].position.set(r1*3.6,r1*.35,0);bands[0].rotation.z=-r1*.25;
-  bands[1].position.set(0,r2*.35,-r2*3.6);bands[1].rotation.x=-r2*.25;
-  bands[0].visible=r1<1;bands[1].visible=r2<1;bow.visible=b<1;
-  // 2. top flaps unfold outward like petals (1.0 - 2.5), staggered
-  flaps.forEach((f,i)=>{const p=seg(time,1.0+i*.16,1.9+i*.16,ease.inOut);
-    // closed -90deg -> overshoot open +40deg, settles back to flat with the wall later
-    f.rotation.x=f.userData.closed+p*(Math.PI/2+.7)});
-  // 3. side walls peel outward in a cascade (2.3 - 3.7)
-  sides.forEach((s,i)=>{const p=seg(time,2.3+i*.14,3.3+i*.14,ease.inOut);
-    s.rotation.x=p*Math.PI/2;
-    const f=flaps[i];f.rotation.x+= -p*.7;  // flap relaxes flat as the wall lands
-  });
-  // 4. camera dives through the opened box (3.2 - 4.8)
-  const c=seg(time,3.0,4.7,ease.in);
-  const cp=CAM0.clone().lerp(new THREE.Vector3(0,1.4,.35),c);
-  const lk=LOOK0.clone().lerp(new THREE.Vector3(0,-.4,-.05),c);
-  camera.position.copy(cp);camera.fov=34-c*10;camera.updateProjectionMatrix();camera.lookAt(lk);
-  return {c};
-}
-
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
-  // keep the gift comfortably in frame on narrow phones
-  camera.zoom=Math.min(1,camera.aspect/0.62);camera.updateProjectionMatrix()}
-addEventListener('resize',resize);resize();
-
-const clock=new THREE.Clock();
-function frame(){
-  const dt=Math.min(clock.getDelta(),.05);
-  if(state==='gone')return;
-  if(state==='idle'){
-    idleT+=dt;const sway=REDUCE?0:1;
-    gift.rotation.y=sway*(Math.sin(idleT*.5)*.28+pointer.x*.25)+.35;
-    gift.rotation.x=sway*(pointer.y*.05);
-    gift.position.y=sway*Math.abs(Math.sin(idleT*1.6))*.0;
-    pose(0);
-  }else{
-    const time=(performance.now()-t0)/1000;
-    const k=1-seg(time,0,2.2);gift.rotation.y=rot0.y*k;gift.rotation.x=rot0.x*k;
-    const {c}=pose(time);
-    if(c>.32&&!root.classList.contains('fgo-done'))finish();
-    if(time>5.8){state='gone';root.classList.add('fgo-gone');return}
-  }
-  if(!REDUCE){const a=snowG.attributes.position;for(let i=0;i<snowN;i++){let y=a.array[i*3+1]-dt*.35;if(y<0)y+=9;a.array[i*3+1]=y;a.array[i*3]+=Math.sin(idleT+i)*dt*.04}a.needsUpdate=true}
-  renderer.render(scene,camera);
-  requestAnimationFrame(frame);
-}
-function finish(){root.classList.add('fgo-done');root.setAttribute('aria-hidden','true');document.dispatchEvent(new CustomEvent('fortinetgift:opened'))}
-
-function open(){
-  if(state!=='idle')return;clearTimeout(autoTimer);
-  if(REDUCE){skip();return}
-  state='opening';root.classList.add('fgo-opening');t0=performance.now();rot0={x:gift.rotation.x,y:gift.rotation.y};
-}
-function skip(){clearTimeout(autoTimer);state='gone';finish();setTimeout(()=>root.classList.add('fgo-gone'),REDUCE?400:950)}
-function replay(){
-  clearTimeout(autoTimer);const wasGone=state==='gone';root.classList.remove('fgo-done','fgo-gone','fgo-opening');root.removeAttribute('aria-hidden');
-  state='idle';idleT=0;gift.rotation.set(0,.35,0);pose(0);clock.getDelta();if(wasGone)requestAnimationFrame(frame);
-  root.querySelector('.fgo-skip').focus({preventScroll:true});
-  if(OPT.autoOpen)autoTimer=setTimeout(open,OPT.autoOpenDelay);
-}
-root.addEventListener('click',e=>{if(e.target.closest('.fgo-skip'))return;open()});
-window.FortinetGift={open,replay,skip,options:OPT};
-pose(0);requestAnimationFrame(frame);
-if(OPT.autoOpen)autoTimer=setTimeout(open,OPT.autoOpenDelay);
 </script>
 <script data-goatcounter="https://debugflow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
