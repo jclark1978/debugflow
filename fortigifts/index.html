@@ -133,7 +133,9 @@ details b{color:var(--ink);font-weight:600}
 .steps>li:before{content:counter(s);width:44px;height:44px;border-radius:0 12px 12px 12px;background:var(--red);color:#fff;font:800 20px "Inter Tight",sans-serif;display:grid;place-items:center}
 .steps h3{font-size:19px;margin:8px 0 6px}
 .steps p{color:var(--soft);margin-bottom:8px}
-.shot{border:2px dashed var(--line);border-radius:0 14px 14px 14px;padding:14px;color:var(--mute);font-size:14px;max-width:560px}
+.shot{margin:4px 0 14px;max-width:760px}
+.shot img{display:block;width:100%;height:auto;border-radius:0 14px 14px 14px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.shot figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
 code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .reply p{font-size:18px}
 footer{font-size:14px;color:var(--mute)}
@@ -262,8 +264,10 @@ get system status   # look for License Status: Valid">Copy</button></div>
   <div class="sh"><h2 id="t-howto">Get a free VM</h2><p>The same five steps for FortiGate, FortiManager and FortiAnalyzer.</p></div>
   <ol class="steps">
     <li><div><h3>Make a FortiCloud account</h3><p>Sign up at <a href="https://support.fortinet.com">support.fortinet.com</a>. It's free, and every trial license gets tied to it.</p></div></li>
-    <li><div><h3>Download the VM image</h3><p>In the FortiCloud support portal, open <b>Support &gt; VM Images</b> (newer portals call it <b>Downloads &gt; VM Images</b>). Pick the product, then your platform (VMware ESXi, KVM, Hyper-V and so on). Grab the deployment package, not the <code>.out</code> upgrade file. On your own hypervisor, use the general build, not a cloud-specific one.</p>
-      <div class="shot">Screenshot of the VM Images page goes here.</div></div></li>
+    <li><div><h3>Download the VM image</h3><p>Sign in to <a href="https://support.fortinet.com">FortiCloud</a>, open the <b>Support</b> menu, and click <b>VM Images</b> under Downloads.</p>
+      <figure class="shot"><img src="img/vm-images-menu.webp" width="1200" height="770" alt="FortiCloud Support menu open, with VM Images highlighted under Downloads" loading="lazy"><figcaption>Support, then VM Images.</figcaption></figure>
+      <p>Pick the product in <b>Select Product</b>, then where you'll run it in <b>Select Platform</b> (VMware ESXi, KVM, Hyper-V, Xen, or a cloud like AWS or Azure). Don't see your hypervisor? Choose <b>Other</b> at the bottom of the list. Expand the version you want and download the deployment package, not the <code>.out</code> upgrade file.</p>
+      <figure class="shot"><img src="img/vm-images-select.webp" width="1400" height="539" alt="VM Images page with FortiGate selected as the product and the platform list open, KVM highlighted" loading="lazy"><figcaption>Select the product, then the platform. The latest versions are listed first.</figcaption></figure></div></li>
     <li><div><h3>Deploy it</h3><p>Import it into your hypervisor and connect the management port to a network with internet access. The VM has to reach FortiCloud to activate.</p></div></li>
     <li><div><h3>Activate the free license</h3><p>FortiGate uses <b>Evaluation License</b>. FortiManager and FortiAnalyzer use <b>Login with FortiCloud</b>. The exact clicks are on each product: <a href="#fortigate-vm">FortiGate-VM</a>, <a href="#fortimanager-vm">FortiManager-VM</a>, <a href="#fortianalyzer-vm">FortiAnalyzer-VM</a>.</p></div></li>
     <li><div><h3>Check it took</h3><p>On FortiGate, <code>get system status</code> should say <b>License Status: Valid</b>. On FortiManager and FortiAnalyzer, look at <b>System Settings &gt; Dashboard &gt; License Information</b>.</p></div></li>
