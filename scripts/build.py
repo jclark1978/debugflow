@@ -29,23 +29,16 @@ for n, i in enumerate(issues):
 </a>''')
 
 # Sidebar: standing pages that aren't issues. No extras.json entries, no sidebar.
-def icon(name):
-    n = html.escape(name)
-    return "".join(f'<img class="{c}" src="fortigifts/icons/{n}{s}.svg" alt="" width="38" height="38">' for c, s in (("lt", ""), ("dk", "-white")))
-
 cards = []
 for x in json.loads((root / "extras.json").read_text()):
     url, title, summary = (html.escape(x[k]) for k in ("url", "title", "summary"))
-    icons = "".join(map(icon, x.get("icons", [])))
-    links = "".join(f'<li><a href="{html.escape(l["url"])}">{html.escape(l["label"])}</a></li>' for l in x.get("links", []))
-    cards.append('<article class="extra">'
-        + (f'<div class="icons" aria-hidden="true">{icons}</div>' if icons else "")
-        + f'<h3><a href="{url}">{title}</a></h3><p>{summary}</p>'
-        + (f"<ul>{links}</ul>" if links else "") + "</article>")
+    cards.append(f'<a class="extra" href="{url}"><h3>{title}</h3><p>{summary}</p></a>')
 extras = f'''  <aside class="extras" aria-labelledby="extras-h">
   <h2 id="extras-h">Extras</h2>
   <p>Fun stuff and side quests, good any week.</p>
-  {"".join(cards)}
+  <div class="shelf">
+  {(chr(10) + "  ").join(cards)}
+  </div>
   </aside>''' if cards else ""
 
 tpl = (root / "scripts" / "archive.template.html").read_text()

@@ -2,13 +2,11 @@
   {
     "title": "FortiGifts",
     "url": "fortigifts/",
-    "summary": "All the free Fortinet stuff in one place: VMs for your lab that never expire, tokens you already own, and how to turn them on.",
-    "icons": ["FortiGate", "FortiManager", "FortiAnalyzer", "FortiClient-EMS", "FortiToken"],
-    "links": [
-      {"label": "Free forever", "url": "fortigifts/#forever"},
-      {"label": "Free with your FortiGate", "url": "fortigifts/#owner"},
-      {"label": "Free for anyone", "url": "fortigifts/#open"},
-      {"label": "Get a free VM, step by step", "url": "fortigifts/#howto"}
-    ]
+    "summary": "All the free Fortinet stuff in one place, from lab VMs that never expire to tokens you already own."
+  },
+  {
+    "title": "Fabric Map",
+    "url": "https://fabricmap.fortijeff.com/",
+    "summary": "An interactive map of the Security Fabric. Click any product to see what it connects to, partners included."
   }
 ]
