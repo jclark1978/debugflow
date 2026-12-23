@@ -766,6 +766,8 @@ root.hidden=false;blockPage();schedule();arm();
 })();
 </script>
 <!-- ==================== FORTINET OVERLAY END ==================== -->
+<!-- Links with ?intro=off (the home page sidebar) land straight on the page. The replay button still works. -->
+<script>if(new URLSearchParams(location.search).get('intro')==='off'&&window.FortinetGift)window.FortinetGift.skip()</script>
 <script data-goatcounter="https://debugflow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

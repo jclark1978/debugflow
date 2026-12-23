@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the archive home page (index.html) and /latest/ from issues.json.
+"""Rebuild the archive home page (index.html) and /latest/ from issues.json and extras.json.
 
 Run from the repo root after adding an issue:  python3 scripts/build.py
 Each issue lives in its own folder named by its number, e.g. /0/, /1/, /2/.
@@ -28,8 +28,21 @@ for n, i in enumerate(issues):
   <h2>{e["title"]}</h2><p>{e["summary"]}</p></div>
 </a>''')
 
+# Sidebar: standing pages that aren't issues. No extras.json entries, no sidebar.
+cards = []
+for x in json.loads((root / "extras.json").read_text()):
+    url, title, summary = (html.escape(x[k]) for k in ("url", "title", "summary"))
+    cards.append(f'<a class="extra" href="{url}"><h3>{title}</h3><p>{summary}</p></a>')
+extras = f'''  <aside class="extras" aria-labelledby="extras-h">
+  <h2 id="extras-h">Extras</h2>
+  <p>Fun stuff and side quests, good any week.</p>
+  <div class="shelf">
+  {(chr(10) + "  ").join(cards)}
+  </div>
+  </aside>''' if cards else ""
+
 tpl = (root / "scripts" / "archive.template.html").read_text()
-(root / "index.html").write_text(tpl.replace("<!--ROWS-->", "\n".join(rows)))
+(root / "index.html").write_text(tpl.replace("<!--ROWS-->", "\n".join(rows)).replace("<!--EXTRAS-->", extras))
 
 latest = issues[0]["number"]
 (root / "latest").mkdir(exist_ok=True)

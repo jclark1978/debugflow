@@ -12,7 +12,8 @@ Live at **https://debugflow.fortijeff.com** (GitHub Pages, custom domain in `CNA
 | `/<number>/` | One issue per folder: `/0/`, `/1/`, `/2/`... These links are permanent. |
 | `/latest/` | Redirects to the newest issue. Generated. |
 | `issues.json` | The list of issues the archive is built from. |
-| `scripts/build.py` | Rebuilds `index.html` and `/latest/` from `issues.json`. |
+| `extras.json` | The cards in the home page's Extras sidebar: standing pages that aren't issues. |
+| `scripts/build.py` | Rebuilds `index.html` and `/latest/` from `issues.json` and `extras.json`. |
 | `scripts/archive.template.html` | Look of the archive page. |
 | `PUBLISHING.md` | How a new issue gets researched, drafted, reviewed and published. |
 

@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;position:relative;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 a:focus-visible,button:focus-visible{outline:3px solid #307fe2;outline-offset:3px;border-radius:6px}
-.wrap{max-width:980px;margin:0 auto;padding:clamp(56px,7vw,96px) max(5vw,16px) 40px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(56px,7vw,96px) max(5vw,16px) 40px}
 h1,h2{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,8vw,84px);font-weight:800}
 :root[data-mode=light] h1{color:#000}
@@ -34,6 +34,17 @@ h1{font-size:clamp(44px,8vw,84px);font-weight:800}
 .new{display:inline-block;margin-left:10px;background:var(--red);color:#fff;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:99px;vertical-align:1px}
 .row h2{font-size:clamp(22px,3vw,28px);font-weight:800;margin:4px 0 6px}
 .row p{margin:0;color:var(--soft);max-width:66ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(32px,5vw,68px);align-items:start}
+.extras{position:sticky;top:24px;margin-top:22px}
+.extras>h2{font-size:26px;font-weight:800}
+.extras>p{margin:4px 0 14px;font-size:15px;color:var(--mute)}
+.shelf{background:var(--panel);border-radius:0 22px 22px 22px;padding:4px 22px}
+.extra{display:block;padding:16px 0;color:inherit;text-decoration:none}
+.extra+.extra{border-top:1px solid var(--line)}
+.extra h3{display:flex;align-items:center;justify-content:space-between;gap:12px;font:800 20px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 5px}
+.extra h3:after{content:"";flex:none;width:7px;height:7px;margin-right:3px;border-top:2px solid var(--redink);border-right:2px solid var(--redink);transform:rotate(45deg)}
+.extra:hover h3{color:var(--redink)}
+.extra p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}
 footer{font-size:14px;color:var(--mute);margin-top:36px}
 footer p{max-width:80ch}
 .mode{position:absolute;top:16px;right:max(16px,2vw);z-index:5;width:76px;height:38px;border-radius:99px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:var(--mute)}
@@ -45,6 +56,7 @@ footer p{max-width:80ch}
 :root[data-mode=dark] .mode .sun{color:var(--mute)}
 :root[data-mode=dark] .mode .moon{color:#f2d06b}
 @media(prefers-reduced-motion:reduce){.knob{transition:none}}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:20px}.extras{position:static}}
 @media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.num{font-size:40px}}
 </style>
 </head>
@@ -55,9 +67,12 @@ footer p{max-width:80ch}
   <h1>The Debug <span class="fl">Flow</span></h1>
   <p class="lede">What's new at Fortinet, what to patch, one product worth a closer look, and a trick for getting more out of the gear you already own.</p>
   <div class="rule" aria-hidden="true"></div>
+  <div class="cols">
   <nav class="list" aria-label="All issues">
 <!--ROWS-->
   </nav>
+<!--EXTRAS-->
+  </div>
   <footer><p>The Debug Flow is a personal note from your Fortinet account team. It isn't an official Fortinet publication. Always confirm advisories on <a href="https://www.fortiguard.com/psirt" style="color:inherit">FortiGuard PSIRT</a> before you act.</p></footer>
 </main>
 <script>
