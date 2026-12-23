@@ -1,12 +1,12 @@
 [
   {
     "title": "FortiGifts",
-    "url": "fortigifts/",
+    "url": "fortigifts/?intro=off",
     "summary": "All the free Fortinet stuff in one place, from lab VMs that never expire to tokens you already own."
   },
   {
     "title": "Fabric Map",
     "url": "https://fabricmap.fortijeff.com/",
-    "summary": "An interactive map of the Security Fabric. Click any product to see what it connects to, partners included."
+    "summary": "An interactive map of the Security Fabric. Click any product to see what it connects to, 3rd party applications and tools included."
   }
 ]
