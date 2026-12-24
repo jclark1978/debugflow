@@ -10,7 +10,7 @@ Instructions for drafting the next issue. Jeff reviews and merges. Nothing is pu
 
 ## Steps
 
-1. Find the newest issue number in `issues.json`. The new issue is that number + 1.
+1. Find the newest issue number in `issues.json`. The new issue is the next whole number (after 0.5 comes 1). Half numbers like 0.5 are for short in-between editions Jeff asks for, and they skip the seven-stop format.
 2. Research (see below). Only use public sources and link every claim.
 3. Copy the previous issue folder to `<new number>/index.html` and replace the content. Keep the GoatCounter visitor-count script at the bottom of the page, the design, the light/dark switch, the SE note panel, the route map and the slim sticky navigator that replaces it once you scroll past (both read the same `stops` list in the script, so update the labels there), the info tooltip and the footer disclaimer.
 4. Give the issue a short title about what it covers (issue 0 is "Something New"). Put it in the `<title>`, og:title and the issue line (`Issue N: Title · date`). Update the meta description, the date, and the "Next issue" date in the last stop.
