@@ -106,6 +106,18 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .player svg{position:absolute;inset:0;width:100%;height:100%}
 .player .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:15px}
 .player .cap b{display:block;font:600 18px "Inter Tight",sans-serif}
+.gift{display:block;text-decoration:none;color:#fff;border-radius:0 22px 22px 22px;overflow:hidden;background:var(--red);box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .18s,box-shadow .18s}
+.gift>svg{display:block;width:100%;aspect-ratio:16/9}
+.gift .go{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;font-size:15px;line-height:1.35;transition:background .18s}
+.gift .go b{display:block;font:700 21px/1.25 "Inter Tight",sans-serif}
+.gift .arr{flex:none;width:44px;height:44px;padding:10px;border-radius:50%;background:#fff;color:#b81f13;transition:transform .18s}
+.gift .box{transform-box:fill-box;transform-origin:50% 100%;animation:shake 5s ease-in-out 1.5s infinite}
+.gift:hover,.gift:focus-visible{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.gift:hover .go,.gift:focus-visible .go{background:#b81f13}
+.gift:hover .arr,.gift:focus-visible .arr{transform:translateX(4px)}
+.gift:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@keyframes shake{0%,14%,100%{transform:rotate(0)}2%,6%,10%{transform:rotate(-3deg)}4%,8%,12%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.gift,.gift *{animation:none;transition:none}}
 .player:hover .pb{transform:scale(1.06)}
 .pb{transform-origin:center;transform-box:fill-box;transition:transform .2s}
 .links{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:2px}
@@ -220,12 +232,13 @@ footer p{max-width:90ch}
         <p>So, if you're anything like me and your idea of a little holiday downtime involves spinning something up in Proxmox or GNS3 and seeing what it can do, consider this my little Christmas present to you.&nbsp;🎁</p>
       </div>
       <div>
-        <a class="player" href="../fortigifts/" aria-label="Unwrap FortiGifts, the page of free Fortinet trials and tools">
+        <a class="gift" href="../fortigifts/" aria-label="Unwrap FortiGifts, the page of free Fortinet trials and tools">
           <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs><radialGradient id="g" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#30363a"/><stop offset="1" stop-color="#0f1214"/></radialGradient></defs>
             <rect width="640" height="360" fill="url(#g)"/>
             <g fill="#fff" opacity=".45"><circle cx="70" cy="60" r="2.5"/><circle cx="140" cy="190" r="2"/><circle cx="196" cy="42" r="2"/><circle cx="110" cy="122" r="1.5"/><circle cx="462" cy="52" r="2"/><circle cx="540" cy="104" r="2.5"/><circle cx="586" cy="204" r="2"/><circle cx="500" cy="176" r="1.5"/><circle cx="54" cy="248" r="2"/></g>
             <ellipse cx="320" cy="274" rx="136" ry="11" fill="#000" opacity=".4"/>
+            <g class="box">
             <rect x="222" y="146" width="196" height="126" rx="3" fill="#e9e5de"/>
             <rect x="222" y="146" width="196" height="12" fill="#000" opacity=".12"/>
             <rect x="302" y="146" width="36" height="126" fill="#b81f13"/>
@@ -238,8 +251,9 @@ footer p{max-width:90ch}
             <path d="M310 104 C290 78 258 72 260 88 C262 100 290 106 310 104 Z" fill="#8f150b"/>
             <path d="M330 104 C350 78 382 72 380 88 C378 100 350 106 330 104 Z" fill="#8f150b"/>
             <rect x="306" y="96" width="28" height="24" rx="8" fill="#e8463a"/>
+            </g>
           </svg>
-          <div class="cap"><b>Go ahead, unwrap it</b>Opens FortiGifts, some assembly required</div>
+          <span class="go"><span><b>Go ahead, unwrap it</b>Click the gift to open the FortiGifts page</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
       </div>
     </div>
