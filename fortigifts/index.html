@@ -155,9 +155,7 @@ html.unwrapping{overflow:hidden}
 html.unwrapping body::before{content:"";position:fixed;inset:0;z-index:2147483645;background:url(img/gift.webp) center/auto 100% no-repeat,radial-gradient(ellipse at 50% 41%,#3e4549 0%,#141b1f 48%,#070c10 100%)}
 @media(max-aspect-ratio:4/5){html.unwrapping body::before{background-size:125% auto,auto}}
 @media(max-aspect-ratio:3/5){html.unwrapping body::before{background-size:118% auto,auto}}
-#fortinet-gift-overlay.auto .fg-copy>span{visibility:hidden}
-#fortinet-gift-overlay.auto .fg-copy>*,#fortinet-gift-overlay.auto .fg-header{animation:fg-arrive .45s ease-out both}
-@keyframes fg-arrive{from{opacity:0}}
+#fortinet-gift-overlay.auto .fg-copy,#fortinet-gift-overlay.auto .fg-header{display:none}
 </style>
 </head>
 <body>
@@ -785,7 +783,7 @@ root.hidden=false;blockPage();schedule();arm();
   if(/[?&]unwrap\b/.test(location.search))try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();gift.open();return}
   // Frames do not run in a background tab, so a gift opened in a new tab waits until it is looked at.
-  requestAnimationFrame(()=>{done();requestAnimationFrame(()=>setTimeout(()=>gift.open(),1100))});
+  requestAnimationFrame(()=>{done();gift.open()});
 })();
 </script>
 <script data-goatcounter="https://debugflow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
