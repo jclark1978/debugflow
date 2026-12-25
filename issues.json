@@ -5,5 +5,12 @@
     "title": "Something New",
     "spotlight": "FortiDLP",
     "summary": "Why this newsletter exists, the December 9 FortiManager and FortiAnalyzer advisory that's being exploited, a FortiDLP spotlight, what the NSA's post-quantum push means for your VPNs, and a grep trick for finding everything that touches an interface."
+  },
+  {
+    "number": 0.5,
+    "date": "2026-12-25",
+    "title": "A Patch and a Present",
+    "spotlight": "FortiGifts",
+    "summary": "A short holiday edition: a thank you from John and me, the one FortiWeb patch that can't wait until January, and a page full of free Fortinet stuff for your lab."
   }
 ]

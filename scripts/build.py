@@ -3,12 +3,13 @@
 
 Run from the repo root after adding an issue:  python3 scripts/build.py
 Each issue lives in its own folder named by its number, e.g. /0/, /1/, /2/.
+A short in-between issue gets a half number, e.g. /0.5/.
 """
 import html, json, datetime, pathlib
 
 root = pathlib.Path(__file__).resolve().parent.parent
 GC = 'data-goatcounter="https://debugflow.goatcounter.com/count"'
-missing = [str(d) for d in sorted(root.iterdir()) if d.is_dir() and d.name.isdigit() and GC not in (d / "index.html").read_text()]
+missing = [str(d) for d in sorted(root.iterdir()) if d.is_dir() and d.name.replace(".", "", 1).isdigit() and GC not in (d / "index.html").read_text()]
 if missing:
     raise SystemExit("GoatCounter script missing from issue page(s): " + ", ".join(missing) + ". Copy it from the previous issue, just before </body>.")
 
