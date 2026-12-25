@@ -106,6 +106,21 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .player svg{position:absolute;inset:0;width:100%;height:100%}
 .player .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:15px}
 .player .cap b{display:block;font:600 18px "Inter Tight",sans-serif}
+.gift{display:block;text-decoration:none;color:#fff;border-radius:0 22px 22px 22px;overflow:hidden;background:var(--red);box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .18s,box-shadow .18s}
+.gift .scene,.unwrap{overflow:hidden;background:radial-gradient(ellipse at 50% 41%,#3e4549 0%,#141b1f 48%,#070c10 100%)}
+.gift .scene{display:block;position:relative;aspect-ratio:16/9}
+.gift .scene img{position:absolute;left:50%;top:51%;height:134%;width:auto;aspect-ratio:1;translate:-50% -50%;transform-origin:50% 78%;animation:shake 5s ease-in-out 1.5s infinite}
+.unwrap{position:fixed;inset:0;z-index:99999;will-change:clip-path}
+.unwrap img{position:absolute;transform-origin:0 0;max-width:none;will-change:transform}
+.gift .go{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;font-size:15px;line-height:1.35;transition:background .18s}
+.gift .go b{display:block;font:700 21px/1.25 "Inter Tight",sans-serif}
+.gift .arr{flex:none;width:44px;height:44px;padding:10px;border-radius:50%;background:#fff;color:#b81f13;transition:transform .18s}
+.gift:hover,.gift:focus-visible{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.gift:hover .go,.gift:focus-visible .go{background:#b81f13}
+.gift:hover .arr,.gift:focus-visible .arr{transform:translateX(4px)}
+.gift:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@keyframes shake{0%,14%,100%{transform:rotate(0)}2%,6%,10%{transform:rotate(-2deg)}4%,8%,12%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.gift,.gift *{animation:none;transition:none}}
 .player:hover .pb{transform:scale(1.06)}
 .pb{transform-origin:center;transform-box:fill-box;transition:transform .2s}
 .links{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:2px}
@@ -220,26 +235,9 @@ footer p{max-width:90ch}
         <p>So, if you're anything like me and your idea of a little holiday downtime involves spinning something up in Proxmox or GNS3 and seeing what it can do, consider this my little Christmas present to you.&nbsp;🎁</p>
       </div>
       <div>
-        <a class="player" href="../fortigifts/" aria-label="Unwrap FortiGifts, the page of free Fortinet trials and tools">
-          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs><radialGradient id="g" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#30363a"/><stop offset="1" stop-color="#0f1214"/></radialGradient></defs>
-            <rect width="640" height="360" fill="url(#g)"/>
-            <g fill="#fff" opacity=".45"><circle cx="70" cy="60" r="2.5"/><circle cx="140" cy="190" r="2"/><circle cx="196" cy="42" r="2"/><circle cx="110" cy="122" r="1.5"/><circle cx="462" cy="52" r="2"/><circle cx="540" cy="104" r="2.5"/><circle cx="586" cy="204" r="2"/><circle cx="500" cy="176" r="1.5"/><circle cx="54" cy="248" r="2"/></g>
-            <ellipse cx="320" cy="274" rx="136" ry="11" fill="#000" opacity=".4"/>
-            <rect x="222" y="146" width="196" height="126" rx="3" fill="#e9e5de"/>
-            <rect x="222" y="146" width="196" height="12" fill="#000" opacity=".12"/>
-            <rect x="302" y="146" width="36" height="126" fill="#b81f13"/>
-            <rect x="210" y="114" width="220" height="38" rx="4" fill="#f6f3ee"/>
-            <rect x="302" y="114" width="36" height="38" fill="#da291c"/>
-            <path d="M316 112 C284 122 264 130 256 146 L276 140 L284 156 C292 138 306 124 320 114 Z" fill="#b81f13"/>
-            <path d="M324 112 C356 122 376 130 384 146 L364 140 L356 156 C348 138 334 124 320 114 Z" fill="#b81f13"/>
-            <path d="M320 110 C290 56 236 54 240 86 C243 110 290 114 320 110 Z" fill="#da291c"/>
-            <path d="M320 110 C350 56 404 54 400 86 C397 110 350 114 320 110 Z" fill="#da291c"/>
-            <path d="M310 104 C290 78 258 72 260 88 C262 100 290 106 310 104 Z" fill="#8f150b"/>
-            <path d="M330 104 C350 78 382 72 380 88 C378 100 350 106 330 104 Z" fill="#8f150b"/>
-            <rect x="306" y="96" width="28" height="24" rx="8" fill="#e8463a"/>
-          </svg>
-          <div class="cap"><b>Go ahead, unwrap it</b>Opens FortiGifts, some assembly required</div>
+        <a class="gift" href="../fortigifts/?unwrap" aria-label="Unwrap FortiGifts, the page of free Fortinet trials and tools">
+          <span class="scene"><img src="../fortigifts/img/gift.webp" width="1600" height="1600" alt=""></span>
+          <span class="go"><span><b>Go ahead, unwrap it</b>Click the gift to see the free stuff inside</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
       </div>
     </div>
@@ -325,6 +323,30 @@ setMode(saved||root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').m
 btn.addEventListener('click',()=>{const m=root.dataset.mode==='dark'?'light':'dark';setMode(m);try{localStorage.setItem('tdf-theme',m)}catch(e){}});
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)}));
 }
+</script>
+<script>
+// One click on the gift: the picture grows to full screen, then the FortiGifts page picks up at the same frame and unwraps itself.
+(()=>{
+  const card=document.querySelector('.gift');if(!card)return;
+  const pic=card.querySelector('img'),still=matchMedia('(prefers-reduced-motion: reduce)');let stage=null;
+  const warm=()=>{if(!document.querySelector('link[rel=prefetch]')){const l=document.createElement('link');l.rel='prefetch';l.href=card.href;document.head.append(l)}};
+  card.addEventListener('pointerenter',warm);card.addEventListener('focus',warm);
+  card.addEventListener('click',e=>{
+    if(stage){e.preventDefault();return}
+    if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||still.matches||!pic.naturalWidth||!Element.prototype.animate)return;
+    e.preventDefault();warm();pic.style.animation='none';
+    const box=card.querySelector('.scene').getBoundingClientRect(),from=pic.getBoundingClientRect();
+    stage=document.createElement('div');stage.className='unwrap';
+    const img=pic.cloneNode();img.removeAttribute('style');stage.append(img);document.body.append(stage);
+    // Same framing as the 3D scene: the square picture fills the height, or a bit more than the width on a tall screen.
+    const w=stage.clientWidth,h=stage.clientHeight,size=Math.min(h,w*(w/h<.6?1.18:1.25)),x=(w-size)/2,y=(h-size)/2;
+    img.style.cssText=`left:${x}px;top:${y}px;width:${size}px;height:${size}px`;
+    const t={duration:850,easing:'cubic-bezier(.6,0,.2,1)',fill:'both'};
+    img.animate([{transform:`translate(${from.left-x}px,${from.top-y}px) scale(${from.width/size})`},{transform:'none'}],t);
+    stage.animate([{clipPath:`inset(${box.top}px ${w-box.right}px ${h-box.bottom}px ${box.left}px round 0 22px 0 0)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],t).finished.then(()=>{location.href=card.href});
+  });
+  addEventListener('pageshow',e=>{if(e.persisted&&stage){stage.remove();stage=null;pic.style.animation=''}});
+})();
 </script>
 <script data-goatcounter="https://debugflow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
